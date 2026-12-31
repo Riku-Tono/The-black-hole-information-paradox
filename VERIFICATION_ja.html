@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>検証と再現の手順</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">html { color: #17364a; background: #f4f7f8; font-size:17px; }
+body { max-width: 51rem; padding: 2.5rem 3.8rem 5rem; margin: 1.4rem auto; background: #fff; font-family: "Yu Gothic UI","Meiryo",sans-serif; line-height: 1.88; }
+header { padding-bottom: .5rem; border-bottom: 1px solid #cddce1; }
+h1,h2,h3 { font-family:"Meiryo",sans-serif; line-height:1.5; margin:1.8em 0 .6em; letter-spacing:-.015em; }
+h1 { font-size:1.75rem; }
+header h1 { font-size: .82rem; letter-spacing: .11em; margin:.25rem 0; color:#00796f; }
+h2 { font-size:1.28rem; border-left:4px solid #00796f; padding-left:.7rem; }
+h3 {font-size:1.1rem; color:#265f78;}
+a { color:#056a72; text-decoration-thickness:1px; text-underline-offset:.2em; }
+nav {margin-top:1rem; font-size:.92rem; line-height:1.67; padding:.5rem 1rem; background:#eef8f6;}
+nav ul{list-style:none;padding-left:1rem;}nav ul ul {margin: .2rem 0;}
+nav a{text-decoration:none}
+p,li{overflow-wrap:anywhere;}
+math {font-family:"Cambria Math","STIX Two Math",math; font-size:1.08em;color:#143a55;}
+math[display="block"] { display:block; overflow-x:auto; margin:1.3rem 0; padding:1rem .35rem; background: #f4f8fa; line-height:1.5;}
+table { display: block; overflow-x:auto; border-collapse: collapse; margin:1.2rem 0; font-size:.89rem; font-variant-numeric: tabular-nums; }
+th,td {padding:.45rem .7rem; border-bottom:1px solid #d8e5ea;}
+th {background:#15394b;color:#fff;} th math{color:inherit;}
+tr:nth-child(2n){background:#f1f7f8;} td math{font-size:1.04em;}
+strong {color:#036e67;}
+code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
+@media(max-width:720px){html{font-size:15px;}body{padding:1rem;margin:0;} th,td{min-width:4em;} math[display="block"]{text-align:left;}}
+@media print { html,body{background:white;font-size:11pt;}body{max-width:none;margin:0;padding:0;}h2,h3{break-after:avoid;}table,math[display="block"]{break-inside:avoid;} }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">検証と再現の手順</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#検証範囲を選ぶ" id="toc-検証範囲を選ぶ">検証範囲を選ぶ</a></li>
+<li><a href="#照合する結果" id="toc-照合する結果">照合する結果</a></li>
+<li><a href="#回路や資料を作り直す" id="toc-回路や資料を作り直す">回路や資料を作り直す</a></li>
+</ul>
+</nav>
+<p><a href="README_ja.md">日本語の概要</a> · <a href="VERIFICATION.html">English verification guide</a> · <a href="verify.py">検証スクリプト</a></p>
+<h2 id="検証範囲を選ぶ">検証範囲を選ぶ</h2>
+<p>以下はこのファイルがあるディレクトリで実行する。確認環境は Windows x64、CPython 3.13.17、NumPy 2.5.5、SymPy 1.14.0。依存パッケージは <code>python -m pip install -r requirements.txt</code> で導入できる。検算で使う assert を有効にするため、Python の最適化オプション <code>-O</code> は外す。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>コマンド</th>
+<th>確認する内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python -B verify.py --manifest-only</code></td>
+<td>ZIP の展開後に、各ファイルを <code>SHA256SUMS</code> と照合する。標準ライブラリのみ。</td>
+</tr>
+<tr>
+<td><code>python -B verify.py</code></td>
+<td>一覧があればハッシュを確認し、6 量子ビットの例、順位の集計、方向の整数計数、全適応復号の回帰、制限付き模型の射影と方向微分を検算する。外部パッケージは NumPy のみ。</td>
+</tr>
+<tr>
+<td><code>python -B verify.py --recompute</code></td>
+<td>通常の検算に加え、保存標本とコードからブートストラップ区間を含む 27 個の CSV を再生成して照合する。式の検算に SymPy を使う。</td>
+</tr>
+</tbody>
+</table>
+<p>下の 2 通りは成功すると最後に <code>PASS  All requested numerical checks completed.</code> と表示される。ファイルの欠落や数値の不一致、検算の失敗があれば終了コードが 0 以外になる。再集計は以前のキャッシュや比較元の CSV を置かない一時フォルダで実行する。列名、行数、各値を照合し、浮動小数点数には相対誤差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math> または絶対誤差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math> を許す。パス区切りは Windows と他の環境の違いを許容する。式ごとにさらに厳しい検査もある。</p>
+<p>集計には保存済みの最適得点を利用する。すべての全探索や探索的なプログラムの再実行、解析的な証明の正しさの保証までは含まない。乱数からの再生成は末尾を参照。</p>
+<h2 id="照合する結果">照合する結果</h2>
+<h3 id="具体的な回路での順位逆転">1. 具体的な回路での順位逆転</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> log/verification/hp_recovery.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> log/verification/hp_nonmovable.py</span></code></pre></div>
+<ul>
+<li>等角 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\pi/8</annotation></semantics></math> では出力 1 が 0.75 から 1 に改善し、出力 3 は 0.8535533906 のまま。最初のコードでは等角 101 点、独立角 11 × 11 点、可換パウリの順序を区別しない 45 組を検査する。厳密な逆転は 6 組、少なくとも一方で同点が 15 組、順位維持が 24 組。<code>--en</code> を付けると英語で表示する。<a href="log/verification/HP_recovery_notes.pdf">6 量子ビットの研究ノート</a></li>
+<li>2 本目では 6、8、10 量子ビットの例を検査する。6、8 量子ビットの角度走査ではいずれも <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>11.25</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">11.25^\circ</annotation></semantics></math> が適応復号の首位交代の境界。<a href="log/verification/hp_sweep.csv">走査表</a>はデータ 906 行。<a href="log/verification/HP_nonmovable.pdf">投入情報と結合する回転の例</a></li>
+<li><a href="log/verification/hp_scrambling.py">スクランブリング比較</a>は複数の後期放射を受け取る別実験で、1 出力の順位比較とは復号器や評価量が異なる。単独実行は <code>python -B log/verification/hp_scrambling.py scrambling.json</code>。</li>
+</ul>
+<h3 id="haar-回路での順位比較">2. Haar 回路での順位比較</h3>
+<p><a href="size_scan/output/HP_size_summary.csv">サイズ比較</a>には、全早期放射を使う 121,000 回路と、受信 3 本固定の追加対照 17,000 回路の計 138,000 回路を使った。同じユニタリーの再評価は一度だけ数える。<a href="size_scan/analysis/results/measurements.csv">拡張解析</a>では <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>9</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">N=9,10</annotation></semantics></math> の対照 2,200 回路を追加した。受信 3 本固定では新しい出力 1 本に早期放射 2 本を加える。</p>
+<p><code>python -B size_scan/analysis/count_dirs.py</code> で最大ノルムの方向を数えると固定 3,264、適応 57,767,424。これを使った極限の議論は受信 3 本固定かつ無限精度での順位に限る。<a href="size_scan/analysis/proof.html">順位と忠実度差</a> · <a href="size_scan/analysis/directions.md">整数計数</a></p>
+<h3 id="全適応復号と制限付き測定木の反例">3. 全適応復号と制限付き測定木の反例</h3>
+<p>全探索では回路ごとに全地点対で平均し、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>j</mi></msub><mo>−</mo><msub><mi>A</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H=4(A_j-A_k)</annotation></semantics></math> を <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>Q</mi><mi>j</mi></msub><mo>−</mo><msub><mi>Q</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">D=Q_j-Q_k</annotation></semantics></math> で切片なしに回帰する。制限付き模型では固定した 2 地点を使う。係数はサイズごとに一つ。区間推定では回路単位で復元抽出し、毎回係数を求め直す。左右は別の実験である。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th style="text-align: right;">全探索の回路数</th>
+<th style="text-align: right;">全探索の <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>3</mn></msup><mover><mi>V</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">d^3\widehat V</annotation></semantics></math></th>
+<th style="text-align: right;">制限付きの回路数</th>
+<th style="text-align: right;">制限付きの <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>3</mn></msup><mover><mi>V</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">d^3\widehat V</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">50,000</td>
+<td style="text-align: right;">3.2869</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">50,000</td>
+<td style="text-align: right;">6.6582</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">1.9671</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20,000</td>
+<td style="text-align: right;">9.0937</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">2.2290</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1,250</td>
+<td style="text-align: right;">9.5233</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">4.4195</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4（予備）</td>
+<td style="text-align: right;">7.2642</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">5.6757</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>全探索</strong>では <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">N=5</annotation></semantics></math> の順位表の 1,000 回路に、独立な 250 回路を追加した。<a href="residual_scan/results/pilot4/residual.csv">残差表</a>の <code>R</code> が標本内の二乗平均、<code>d3R</code> が規格化残差。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N=2</annotation></semantics></math> から 5 の<a href="residual_scan/results/pilot4/slopes.csv">自然対数の傾き</a>は −1.72913、10,000 回の復元抽出による 95% 区間は [−1.74268, −1.71576]。<a href="residual_scan/results/pilot2/residual_proof.html">最初の 2 回路</a>は<a href="residual_scan/results/pilot4/residual_proof.html">予備 4 回路</a>に含まれる。4 回路の範囲 [6.798, 7.746] は丸め誤差のみ。いずれの予備値も主回帰には使わない。</li>
+<li><strong>制限付き模型</strong>では<a href="four_conditions/residual.csv">残差表</a>の <code>paired</code> が反例。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">N=3</annotation></semantics></math> から 6 の<a href="four_conditions/slopes.csv">底 2 の対数の傾き</a>は −2.44262、5,000 回の復元抽出による 95% 区間は [−2.51127, −2.38215]。<code>both_F</code> は同じ回路、<code>peak_only</code> は別標本の対照。<a href="four_conditions/probe.csv">検査量</a>は 1 地点の方向微分の推定値で、標準誤差は標本変動を表す。<a href="four_conditions/proof_ja.html">4 条件の反例</a></li>
+</ul>
+<p>残差の上下界と方向微分の検査は別の量を扱う。有限サイズの傾きだけから漸近指数は決まらない。<a href="haar_scaling/results/Haar_proof_ja.html">Haar 積分</a> · <a href="residual_followup/analysis_ja.html">測定木の切り替わり</a> · <a href="tree_correlation/tree_overlap_ja.html">最適木の重なり</a></p>
+<h2 id="回路や資料を作り直す">回路や資料を作り直す</h2>
+<p>まず展開直後のファイルを検証する。個別のスクリプトで表・標本・図を上書きする場合は別の作業コピーを使う。乱数種が同じでも線形代数ライブラリによって QR 分解の丸めが変わり得る。</p>
+<ul>
+<li>初期のサイズ比較は <a href="size_scan/README.md">size_scan の手順</a>に従って同ディレクトリで <code>stabilizer.cpp</code> をビルドし、<code>python -B run.py --out regenerated</code>、<code>python -B summarize.py --data regenerated --out regenerated_tables</code> の順に実行する。PCG64 の種は [27010581, N, m]。バッチ数を元の設定に合わせる。</li>
+<li>ほかの再生成方法は <a href="haar_scaling/README.md">Haar 回路</a>、<a href="N6exact/README_ja.md">6 出力の実装</a>、<a href="residual_scan/README_ja.md">残差解析</a>、<a href="four_conditions/README_ja.md">制限付き模型</a>を参照。元の全適応復号の 6 出力用全探索には Windows x64、AVX-512、BMI2 と表だけで約 9 GB のメモリが必要。<code>four_conditions</code> で <code>python -B exact.py --sizes</code> を実行すると、新規標本を保存せず C++ 実装を照合できる。</li>
+<li>英語図の再生成には Pillow 12 以降と標準の場所にある Arial または DejaVu Sans を使う。ルートで <code>python -B haar_scaling/figure.py --en</code>、<code>python -B residual_scan/plot_residual.py</code>、<code>python -B four_conditions/figure.py --lang en</code> を実行する。日本語の図にはメイリオまたは Noto Sans CJK を使う。</li>
+<li><code>python -B release.py</code> で<a href="release-files.txt">配布ファイル一覧</a>から ZIP とチェックサムを作る。<code>--html</code> を付けると、先に Pandoc で英語の HTML を再生成する。数式は MathML、図は埋め込み。初期の日本語 PDF 2 本については、英語版で図の比較を数値表にまとめた。本文中の数値は配布標本に対応する。実験条件を変えた場合は再計算した CSV を参照する。</li>
+</ul>
+</body>
+</html>

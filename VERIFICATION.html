@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Verification and reproduction</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">html { color: #17364a; background: #f4f7f8; font-size:17px; }
+body { max-width: 51rem; padding: 2.5rem 3.8rem 5rem; margin: 1.4rem auto; background: #fff; font-family: "Yu Gothic UI","Meiryo",sans-serif; line-height: 1.88; }
+header { padding-bottom: .5rem; border-bottom: 1px solid #cddce1; }
+h1,h2,h3 { font-family:"Meiryo",sans-serif; line-height:1.5; margin:1.8em 0 .6em; letter-spacing:-.015em; }
+h1 { font-size:1.75rem; }
+header h1 { font-size: .82rem; letter-spacing: .11em; margin:.25rem 0; color:#00796f; }
+h2 { font-size:1.28rem; border-left:4px solid #00796f; padding-left:.7rem; }
+h3 {font-size:1.1rem; color:#265f78;}
+a { color:#056a72; text-decoration-thickness:1px; text-underline-offset:.2em; }
+nav {margin-top:1rem; font-size:.92rem; line-height:1.67; padding:.5rem 1rem; background:#eef8f6;}
+nav ul{list-style:none;padding-left:1rem;}nav ul ul {margin: .2rem 0;}
+nav a{text-decoration:none}
+p,li{overflow-wrap:anywhere;}
+math {font-family:"Cambria Math","STIX Two Math",math; font-size:1.08em;color:#143a55;}
+math[display="block"] { display:block; overflow-x:auto; margin:1.3rem 0; padding:1rem .35rem; background: #f4f8fa; line-height:1.5;}
+table { display: block; overflow-x:auto; border-collapse: collapse; margin:1.2rem 0; font-size:.89rem; font-variant-numeric: tabular-nums; }
+th,td {padding:.45rem .7rem; border-bottom:1px solid #d8e5ea;}
+th {background:#15394b;color:#fff;} th math{color:inherit;}
+tr:nth-child(2n){background:#f1f7f8;} td math{font-size:1.04em;}
+strong {color:#036e67;}
+code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
+@media(max-width:720px){html{font-size:15px;}body{padding:1rem;margin:0;} th,td{min-width:4em;} math[display="block"]{text-align:left;}}
+@media print { html,body{background:white;font-size:11pt;}body{max-width:none;margin:0;padding:0;}h2,h3{break-after:avoid;}table,math[display="block"]{break-inside:avoid;} }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Verification and reproduction</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#choose-a-check" id="toc-choose-a-check">Choose a check</a></li>
+<li><a href="#expected-results" id="toc-expected-results">Expected results</a></li>
+<li><a href="#regenerate-circuits-or-documents" id="toc-regenerate-circuits-or-documents">Regenerate circuits or documents</a></li>
+</ul>
+</nav>
+<p><a href="README.md">English overview</a> · <a href="VERIFICATION_ja.html">日本語の検証手順</a> · <a href="verify.py">Verification script</a></p>
+<h2 id="choose-a-check">Choose a check</h2>
+<p>Run from the directory containing this file. Use Python 3.13 with assertions enabled. The reference environment was Windows x64, CPython 3.13.17, NumPy 2.5.5 and SymPy 1.14.0. Install the numerical dependencies with <code>python -m pip install -r requirements.txt</code>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python -B verify.py --manifest-only</code></td>
+<td>In the extracted release, compare each file with <code>SHA256SUMS</code>. Standard library only.</td>
+</tr>
+<tr>
+<td><code>python -B verify.py</code></td>
+<td>Check the manifest if present, the six-qubit example, ranking counts, integer direction counts, full adaptive regression, restricted-model projections and directional diagnostics. NumPy only.</td>
+</tr>
+<tr>
+<td><code>python -B verify.py --recompute</code></td>
+<td>Run the previous checks and rebuild 27 CSV files, including circuit bootstrap intervals, from the supplied samples and code. Adds SymPy.</td>
+</tr>
+</tbody>
+</table>
+<p>The last two modes finish with <code>PASS  All requested numerical checks completed.</code> A missing file, failed assertion or inconsistent table returns a nonzero exit code. The recomputation starts in an empty temporary directory with no cached bootstrap draws or reference CSVs. It checks headers, row counts and values against the originals. Floating-point comparison allows relative error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math> or absolute error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math>. Paths accept either slash convention. The scripts also contain stricter checks for individual identities.</p>
+<p>The suite reuses stored optimized scores. It does not repeat the entire native search, test every exploratory script, or certify the mathematical proofs. The direct simulation and native checks below are separate.</p>
+<h2 id="expected-results">Expected results</h2>
+<h3 id="explicit-circuits">1. Explicit circuits</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> log/verification/hp_recovery.py <span class="at">--en</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> log/verification/hp_nonmovable.py</span></code></pre></div>
+<ul>
+<li>At equal angles <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\pi/8</annotation></semantics></math>, output 1 improves from 0.75 to 1 and output 3 stays at 0.8535533906. The first script checks 101 equal angles, an independent 11 by 11 grid and 45 unordered commuting Pauli pairs. Six pairs give a strict reversal, 15 have a tie in at least one ranking, and 24 keep the ordering. <a href="log/verification/HP_recovery_notes_en.html">Six-qubit note</a></li>
+<li>The second script checks six-, eight- and ten-qubit examples. The adaptive winner changes at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>11.25</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">11.25^\circ</annotation></semantics></math> in both angle sweeps. The <a href="log/verification/hp_sweep.csv">sweep table</a> contains 906 data rows. <a href="log/verification/HP_nonmovable_en.html">Coupled rotations</a></li>
+<li><a href="log/verification/hp_scrambling.py">Scrambling comparison</a> is a separate experiment with multiple late qubits. Its decoder and observable differ from the one-output ranking tests. To run it separately use <code>python -B log/verification/hp_scrambling.py scrambling.json</code>.</li>
+</ul>
+<h3 id="ranking-across-haar-circuits">2. Ranking across Haar circuits</h3>
+<p>The <a href="size_scan/output/HP_size_summary.csv">size scan</a> uses 138,000 independent draws. These include 121,000 full-receiver circuits and 17,000 additional three-qubit-receiver controls. Re-evaluations of the same unitary count once. The <a href="size_scan/analysis/results/measurements.csv">extended analysis</a> adds 2,200 three-qubit controls at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>9</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">N=9,10</annotation></semantics></math>. The receiver always takes one output, so a three-qubit receiver gets exactly two early qubits.</p>
+<p>Run <code>python -B size_scan/analysis/count_dirs.py</code> to obtain 3,264 fixed and 57,767,424 adaptive maximum-norm directions. The associated limiting argument assumes a fixed three-qubit receiver and exact rankings. <a href="size_scan/analysis/analysis_en.html">Rank and fidelity gaps</a> · <a href="size_scan/analysis/directions_en.html">Integer counting</a></p>
+<h3 id="full-optimization-and-a-restricted-counterexample">3. Full optimization and a restricted counterexample</h3>
+<p>The full search fits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>j</mi></msub><mo>−</mo><msub><mi>A</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H=4(A_j-A_k)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>Q</mi><mi>j</mi></msub><mo>−</mo><msub><mi>Q</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">D=Q_j-Q_k</annotation></semantics></math> without an intercept, averaging over all site pairs <strong>within</strong> each circuit. The restricted model uses a fixed pair of sites. Each size gets its own coefficient. Intervals resample whole circuits and refit the coefficient. The two columns below refer to different experiments.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th style="text-align: right;">Full search, circuits</th>
+<th style="text-align: right;">Full <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>3</mn></msup><mover><mi>V</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">d^3\widehat V</annotation></semantics></math></th>
+<th style="text-align: right;">Restricted, circuits</th>
+<th style="text-align: right;">Restricted <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>3</mn></msup><mover><mi>V</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">d^3\widehat V</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">50,000</td>
+<td style="text-align: right;">3.2869</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">50,000</td>
+<td style="text-align: right;">6.6582</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">1.9671</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20,000</td>
+<td style="text-align: right;">9.0937</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">2.2290</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1,250</td>
+<td style="text-align: right;">9.5233</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">4.4195</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4 (pilot)</td>
+<td style="text-align: right;">7.2642</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">5.6757</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Full search.</strong> The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">N=5</annotation></semantics></math> regression adds 250 independent circuits to the 1,000 used for the ranking table. In <a href="residual_scan/results/pilot4/residual.csv">residual.csv</a>, <code>R</code> denotes the fitted mean square and <code>d3R</code> the scaled value. The <a href="residual_scan/results/pilot4/slopes.csv">natural-log slope</a> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N=2</annotation></semantics></math> through 5 is −1.72913, with 95% interval [−1.74268, −1.71576] from 10,000 resamples. The <a href="residual_scan/results/pilot2/residual_proof_en.html">first two trials</a> are included in the <a href="residual_scan/results/pilot4/residual_proof_en.html">four-trial pilot</a>. Its range [6.798, 7.746] covers rounding only. Both pilots are excluded from the fit.</li>
+<li><strong>Restricted trees.</strong> For the <code>paired</code> rows of <a href="four_conditions/residual.csv">residual.csv</a>, the <a href="four_conditions/slopes.csv">base-2 slope</a> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">N=3</annotation></semantics></math> through 6 is −2.44262, with 95% interval [−2.51127, −2.38215] from 5,000 resamples. The <code>both_F</code> control shares the circuits. The <code>peak_only</code> control uses separate samples. The <a href="four_conditions/probe.csv">probe</a> estimates a directional derivative at one site. Its standard errors describe sampling variation. <a href="four_conditions/proof_en.html">Four-condition proof</a></li>
+</ul>
+<p>The residual bounds and the derivative test concern different observables. These finite-size slopes alone cannot fix an asymptotic exponent. <a href="haar_scaling/results/Haar_proof_en.html">Haar moments</a> · <a href="residual_followup/analysis_en.html">Switching</a> · <a href="tree_correlation/tree_overlap_en.html">Tree overlap</a></p>
+<h2 id="regenerate-circuits-or-documents">Regenerate circuits or documents</h2>
+<p>Work in a separate copy for scripts that overwrite tables, samples or plots. Verify the original archive first. QR rounding may differ across numerical libraries even when seeds match.</p>
+<ul>
+<li>For the original size scan, build <code>stabilizer.cpp</code> in <code>size_scan</code> with the <a href="haar_scaling/README_en.md">compiler options</a> for the identical engine. From <code>size_scan</code>, use <code>python -B run.py --out regenerated</code> followed by <code>python -B summarize.py --data regenerated --out regenerated_tables</code>. The full samples use PCG64 seeds [27010581, N, m]. Preserve batch sizes.</li>
+<li>For the other searches, see the <a href="haar_scaling/README_en.md">Haar instructions</a>, <a href="N6exact/README.md">six-output implementation</a> and <a href="four_conditions/README.md">restricted model</a>. Only the original six-output native search requires the special Windows x64, AVX-512 and BMI2 configuration with about 9 GB for its tables. In <code>four_conditions</code>, <code>python -B exact.py --sizes</code> runs the native cross-checks without producing new samples.</li>
+<li>For English plots install Pillow 12 or later and use Arial or DejaVu Sans in a standard system location. From the root run <code>python -B haar_scaling/figure.py --en</code>, <code>python -B residual_scan/plot_residual.py</code> and <code>python -B four_conditions/figure.py --lang en</code>. The original Japanese plots use Meiryo or Noto Sans CJK.</li>
+<li>Run <code>python -B release.py</code> to package the files in <a href="release-files.txt">release-files.txt</a> and write the ZIP checksum. Add <code>--html</code> to rebuild the English reports with Pandoc first. These offline HTML files contain MathML and embedded figures. The two early English notes present the original plotted comparisons as numerical tables. Text and tables quoted in the manuscripts refer to the archived samples. If you change the experiment, consult the new CSVs.</li>
+</ul>
+</body>
+</html>
