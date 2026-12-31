@@ -1,0 +1,24 @@
+html { color: #17364a; background: #f4f7f8; font-size:17px; }
+body { max-width: 51rem; padding: 2.5rem 3.8rem 5rem; margin: 1.4rem auto; background: #fff; font-family: "Yu Gothic UI","Meiryo",sans-serif; line-height: 1.88; }
+header { padding-bottom: .5rem; border-bottom: 1px solid #cddce1; }
+h1,h2,h3 { font-family:"Meiryo",sans-serif; line-height:1.5; margin:1.8em 0 .6em; letter-spacing:-.015em; }
+h1 { font-size:1.75rem; }
+header h1 { font-size: .82rem; letter-spacing: .11em; margin:.25rem 0; color:#00796f; }
+h2 { font-size:1.28rem; border-left:4px solid #00796f; padding-left:.7rem; }
+h3 {font-size:1.1rem; color:#265f78;}
+a { color:#056a72; text-decoration-thickness:1px; text-underline-offset:.2em; }
+nav {margin-top:1rem; font-size:.92rem; line-height:1.67; padding:.5rem 1rem; background:#eef8f6;}
+nav ul{list-style:none;padding-left:1rem;}nav ul ul {margin: .2rem 0;}
+nav a{text-decoration:none}
+p,li{overflow-wrap:anywhere;}
+math {font-family:"Cambria Math","STIX Two Math",math; font-size:1.08em;color:#143a55;}
+math[display="block"] { display:block; overflow-x:auto; margin:1.3rem 0; padding:1rem .35rem; background: #f4f8fa; line-height:1.5;}
+table { display: block; overflow-x:auto; border-collapse: collapse; margin:1.2rem 0; font-size:.89rem; font-variant-numeric: tabular-nums; }
+th,td {padding:.45rem .7rem; border-bottom:1px solid #d8e5ea;}
+th {background:#15394b;color:#fff;} th math{color:inherit;}
+tr:nth-child(2n){background:#f1f7f8;} td math{font-size:1.04em;}
+strong {color:#036e67;}
+code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
+@media(max-width:720px){html{font-size:15px;}body{padding:1rem;margin:0;} th,td{min-width:4em;} math[display="block"]{text-align:left;}}
+@media print { html,body{background:white;font-size:11pt;}body{max-width:none;margin:0;padding:0;}h2,h3{break-after:avoid;}table,math[display="block"]{break-inside:avoid;} }
+
