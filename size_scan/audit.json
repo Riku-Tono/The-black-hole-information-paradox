@@ -1,0 +1,42 @@
+{
+  "previous_study": {
+    "candidates": 240,
+    "max_abs_error": 0.0
+  },
+  "direct_n2": {
+    "candidates": 2,
+    "max_abs_error": 1.1102230246251565e-16
+  },
+  "direct_n3": {
+    "candidates": 3,
+    "max_abs_error": 2.220446049250313e-16
+  },
+  "direct_n4": {
+    "candidates": 4,
+    "max_abs_error": 2.220446049250313e-16
+  },
+  "direct_m3_n4": {
+    "candidates": 4,
+    "max_abs_error": 1.1102230246251565e-16
+  },
+  "split_n5": {
+    "candidates": 5,
+    "max_abs_error": 1.1102230246251565e-16
+  },
+  "direct_m3_n5": {
+    "candidates": 5,
+    "max_abs_error": 5.551115123125783e-17
+  },
+  "direct_m3_n6": {
+    "candidates": 6,
+    "max_abs_error": 5.551115123125783e-17
+  },
+  "direct_m3_n7": {
+    "candidates": 7,
+    "max_abs_error": 0.0
+  },
+  "direct_m3_n8": {
+    "candidates": 8,
+    "max_abs_error": 5.551115123125783e-17
+  }
+}
