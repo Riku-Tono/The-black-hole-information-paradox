@@ -1,6 +1,6 @@
 # Hayden–Preskill 型の情報回収で、どの出力を選ぶか
 
-[![DOI](https://zenodo.org/badge/1519920070.svg)](https://zenodo.org/badge/latestdoi/1519920070)
+[![DOI 10.5281/zenodo.25849225](https://zenodo.org/badge/DOI/10.5281/zenodo.25849225.svg)](https://doi.org/10.5281/zenodo.25849225)
 
 [English](README.md) · **日本語** · [検証手順](VERIFICATION_ja.md) · [オフライン用 HTML](VERIFICATION_ja.html) · [再現一式の ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.0.1/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
 
@@ -71,6 +71,10 @@ $$
 
 本資料は有限次元の量子情報模型に関する研究ノートで、解析的な導出は外部査読前である。ブラックホール情報パラドックスそのものの解決は主張していない。
 
-## 再利用
+## 引用と再利用
+
+Tono, R. (2026). *Which output should a Hayden–Preskill decoder collect?* (v1.0.1) [Computer software]. Zenodo. [10.5281/zenodo.25849225](https://doi.org/10.5281/zenodo.25849225)
+
+すべての版をまとめて引用する場合は、共通 DOI [10.5281/zenodo.25849224](https://doi.org/10.5281/zenodo.25849224) をお使いください。
 
 著者（Riku Tono）が作成したコードには MIT、研究ノート・図表・データには CC BY 4.0 を適用します。詳細は[ライセンス](LICENSE.md)をご覧ください。

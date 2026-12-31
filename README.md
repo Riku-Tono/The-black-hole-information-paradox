@@ -1,6 +1,6 @@
 # Which output should a Hayden–Preskill decoder collect?
 
-[![DOI](https://zenodo.org/badge/1519920070.svg)](https://zenodo.org/badge/latestdoi/1519920070)
+[![DOI 10.5281/zenodo.25849225](https://zenodo.org/badge/DOI/10.5281/zenodo.25849225.svg)](https://doi.org/10.5281/zenodo.25849225)
 
 **English** · [日本語](README_ja.md) · [Verification guide](VERIFICATION.md) · [Offline HTML](VERIFICATION.html) · [Reproduction ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.0.1/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
 
@@ -71,6 +71,10 @@ $$
 
 These are research notes on a finite-dimensional quantum information model. The analytical arguments have not undergone external peer review. The experiments do not settle the black hole information paradox.
 
-## Reuse
+## Citation and reuse
+
+Tono, R. (2026). *Which output should a Hayden–Preskill decoder collect?* (v1.0.1) [Computer software]. Zenodo. [10.5281/zenodo.25849225](https://doi.org/10.5281/zenodo.25849225)
+
+Use [10.5281/zenodo.25849224](https://doi.org/10.5281/zenodo.25849224) to cite all versions together.
 
 Riku Tono licenses the original code under MIT and the original notes, figures, tables and data under CC BY 4.0. See [Licenses](LICENSE.md) for details.
