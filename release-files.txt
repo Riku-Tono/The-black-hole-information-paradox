@@ -1,5 +1,9 @@
 .gitattributes
 .gitignore
+.zenodo.json
+LICENSE-CC-BY-4.0.txt
+LICENSE-MIT.txt
+LICENSE.md
 N6exact/README.md
 N6exact/README_ja.md
 N6exact/build.cmd

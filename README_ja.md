@@ -1,6 +1,8 @@
 # Hayden–Preskill 型の情報回収で、どの出力を選ぶか
 
-[English](README.md) · **日本語** · [検証手順](VERIFICATION_ja.md) · [オフライン用 HTML](VERIFICATION_ja.html) · [再現一式の ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.0.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
+[![DOI](https://zenodo.org/badge/1519920070.svg)](https://zenodo.org/badge/latestdoi/1519920070)
+
+[English](README.md) · **日本語** · [検証手順](VERIFICATION_ja.md) · [オフライン用 HTML](VERIFICATION_ja.html) · [再現一式の ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.0.1/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
 
 早期放射に加えて、新しい出力を **1 量子ビットだけ** 受け取れるとする。復号の途中で測定できると、どの出力を選ぶべきかが変わるのだろうか。6 量子ビットの例では、参照系との相互情報量はどちらも 2 ビットなのに、最良の選択が出力 3 から出力 1 に入れ替わる。
 
@@ -68,3 +70,7 @@ $$
 | 提案した 4 条件で十分か | [反例](four_conditions/proof_ja.md) | [Counterexample](four_conditions/proof_en.md) |
 
 本資料は有限次元の量子情報模型に関する研究ノートで、解析的な導出は外部査読前である。ブラックホール情報パラドックスそのものの解決は主張していない。
+
+## 再利用
+
+著者（Riku Tono）が作成したコードには MIT、研究ノート・図表・データには CC BY 4.0 を適用します。詳細は[ライセンス](LICENSE.md)をご覧ください。

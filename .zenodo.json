@@ -1,0 +1,20 @@
+{
+  "title": "Which output should a Hayden–Preskill decoder collect?",
+  "creators": [
+    {
+      "name": "Tono, Riku"
+    }
+  ],
+  "upload_type": "software",
+  "description": "<p>A Hayden–Preskill decoder receives the early radiation and one additional output qubit. Which output should it collect? In a six-qubit example, allowing adaptive Pauli measurements and Clifford corrections changes the best choice from output 3 to output 1. Both outputs have two bits of mutual information with the reference. The decoder retains every measurement outcome.</p><p>This release includes English and Japanese research notes, offline HTML reports, simulation code and saved samples. The verification scripts reproduce 27 CSV tables. The notes examine how often the preferred output changes in finite Haar-random circuits and derive a counterexample to a proposed residual bound for a restricted decoder family. The asymptotic scaling for full adaptive decoding remains open. The analytical arguments have not undergone external peer review.</p><p>Riku Tono licenses the original code under the MIT License and the original notes, figures, tables and data under CC BY 4.0. Third-party materials retain their own terms. See LICENSE.md in the archive.</p>",
+  "keywords": [
+    "Hayden–Preskill protocol",
+    "quantum information",
+    "adaptive Clifford decoding",
+    "Pauli measurements",
+    "Haar-random unitaries",
+    "black hole information"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0"
+}

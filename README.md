@@ -1,6 +1,8 @@
 # Which output should a Hayden–Preskill decoder collect?
 
-**English** · [日本語](README_ja.md) · [Verification guide](VERIFICATION.md) · [Offline HTML](VERIFICATION.html) · [Reproduction ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.0.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
+[![DOI](https://zenodo.org/badge/1519920070.svg)](https://zenodo.org/badge/latestdoi/1519920070)
+
+**English** · [日本語](README_ja.md) · [Verification guide](VERIFICATION.md) · [Offline HTML](VERIFICATION.html) · [Reproduction ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.0.1/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
 
 A decoder receives the early radiation and **one** new output qubit. Can a measurement change which output it should choose? In a six-qubit circuit the answer is yes. The best choice changes from output 3 to output 1, even though both choices carry two bits of mutual information with the reference.
 
@@ -68,3 +70,7 @@ $$
 | Do the four proposed conditions suffice? | [Counterexample](four_conditions/proof_en.md) | [反例](four_conditions/proof_ja.md) |
 
 These are research notes on a finite-dimensional quantum information model. The analytical arguments have not undergone external peer review. The experiments do not settle the black hole information paradox.
+
+## Reuse
+
+Riku Tono licenses the original code under MIT and the original notes, figures, tables and data under CC BY 4.0. See [Licenses](LICENSE.md) for details.
