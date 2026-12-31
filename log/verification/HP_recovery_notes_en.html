@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>When measurement reverses the preferred output</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">html { color: #17364a; background: #f4f7f8; font-size:17px; }
+body { max-width: 51rem; padding: 2.5rem 3.8rem 5rem; margin: 1.4rem auto; background: #fff; font-family: "Yu Gothic UI","Meiryo",sans-serif; line-height: 1.88; }
+header { padding-bottom: .5rem; border-bottom: 1px solid #cddce1; }
+h1,h2,h3 { font-family:"Meiryo",sans-serif; line-height:1.5; margin:1.8em 0 .6em; letter-spacing:-.015em; }
+h1 { font-size:1.75rem; }
+header h1 { font-size: .82rem; letter-spacing: .11em; margin:.25rem 0; color:#00796f; }
+h2 { font-size:1.28rem; border-left:4px solid #00796f; padding-left:.7rem; }
+h3 {font-size:1.1rem; color:#265f78;}
+a { color:#056a72; text-decoration-thickness:1px; text-underline-offset:.2em; }
+nav {margin-top:1rem; font-size:.92rem; line-height:1.67; padding:.5rem 1rem; background:#eef8f6;}
+nav ul{list-style:none;padding-left:1rem;}nav ul ul {margin: .2rem 0;}
+nav a{text-decoration:none}
+p,li{overflow-wrap:anywhere;}
+math {font-family:"Cambria Math","STIX Two Math",math; font-size:1.08em;color:#143a55;}
+math[display="block"] { display:block; overflow-x:auto; margin:1.3rem 0; padding:1rem .35rem; background: #f4f8fa; line-height:1.5;}
+table { display: block; overflow-x:auto; border-collapse: collapse; margin:1.2rem 0; font-size:.89rem; font-variant-numeric: tabular-nums; }
+th,td {padding:.45rem .7rem; border-bottom:1px solid #d8e5ea;}
+th {background:#15394b;color:#fff;} th math{color:inherit;}
+tr:nth-child(2n){background:#f1f7f8;} td math{font-size:1.04em;}
+strong {color:#036e67;}
+code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
+@media(max-width:720px){html{font-size:15px;}body{padding:1rem;margin:0;} th,td{min-width:4em;} math[display="block"]{text-align:left;}}
+@media print { html,body{background:white;font-size:11pt;}body{max-width:none;margin:0;padding:0;}h2,h3{break-after:avoid;}table,math[display="block"]{break-inside:avoid;} }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">When measurement reverses the preferred output</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#which-output-should-the-receiver-collect" id="toc-which-output-should-the-receiver-collect">Which output should the receiver collect?</a></li>
+<li><a href="#what-earlier-work-covers" id="toc-what-earlier-work-covers">What earlier work covers</a></li>
+<li><a href="#the-six-qubit-circuit" id="toc-the-six-qubit-circuit">The six-qubit circuit</a></li>
+<li><a href="#matched-diagnostics-and-the-45-axis-pair-check" id="toc-matched-diagnostics-and-the-45-axis-pair-check">Matched diagnostics and the 45-axis-pair check</a></li>
+<li><a href="#extensions-and-limitations" id="toc-extensions-and-limitations">Extensions and limitations</a></li>
+<li><a href="#reproduce-the-checks" id="toc-reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</nav>
+<h2 id="which-output-should-the-receiver-collect">Which output should the receiver collect?</h2>
+<p><em>Hayden–Preskill recovery · Research note 01 · 31 December 2026</em><br />
+<a href="HP_recovery_notes.pdf">Japanese original (PDF)</a> · <a href="hp_recovery.py">Verification code</a> · <a href="HP_nonmovable_en.html">Next experiment</a></p>
+<p><strong>The preferred output switches from 3 to 1 when the decoder can measure a Pauli product and use the result.</strong> Both receivers collect the same early radiation and one new output from the same circuit. Test each choice on a separately prepared state. For equal exponent angles <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>ϕ</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\theta=\phi=\pi/8</annotation></semantics></math>, the optimal entanglement fidelities are</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Decoder operations</th>
+<th style="text-align: right;">Output 1 and early radiation</th>
+<th style="text-align: right;">Output 3 and early radiation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Fixed Clifford circuit, no intermediate measurements</td>
+<td style="text-align: right;">0.750000</td>
+<td style="text-align: right;">0.853553</td>
+</tr>
+<tr>
+<td style="text-align: left;">Also allow Pauli measurements and conditional corrections</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">0.853553</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unrestricted</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">1.000000</td>
+</tr>
+</tbody>
+</table>
+<p>The fidelity is the probability that the recovered qubit and the reference pass a projection onto their original Bell state. The first two rows use no extra magic states or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> gates. All measurement outcomes count, weighted by their probabilities.</p>
+<p>One bit from the early radiation distinguishes two cases at output 1. Two rotations either cancel or add, and both resulting angles admit exact Clifford correction at the stated point. Only one rotation acts on the relevant logical qubit at output 3. The quantum mutual information and both the ordinary and restricted mean out-of-time-order correlators (OTOCs) agree between the two choices. These diagnostics alone cannot rank the receivers under the stated restrictions. This is a designed small circuit. It establishes neither an astrophysical effect nor a general lower bound on decoding complexity.</p>
+<h3 id="equal-angle-sweep">Equal-angle sweep</h3>
+<p>The original figure connects 101 evenly spaced evaluations of the full six-qubit state. The table samples the same curves. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>θ</mi><mo>=</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">t=\theta=\phi</annotation></semantics></math> is the angle in the exponential, half the magnitude of the Bloch-sphere rotation angle.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> in degrees</th>
+<th style="text-align: right;">Output 1, fixed</th>
+<th style="text-align: right;">Output 1, adaptive</th>
+<th style="text-align: right;">Output 3, either</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">1.000000</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.625</td>
+<td style="text-align: right;">0.980970</td>
+<td style="text-align: right;">0.980970</td>
+<td style="text-align: right;">0.990393</td>
+</tr>
+<tr>
+<td style="text-align: right;">11.25</td>
+<td style="text-align: right;">0.926777</td>
+<td style="text-align: right;">0.926777</td>
+<td style="text-align: right;">0.961940</td>
+</tr>
+<tr>
+<td style="text-align: right;">13.5</td>
+<td style="text-align: right;">0.896946</td>
+<td style="text-align: right;">0.952254</td>
+<td style="text-align: right;">0.945503</td>
+</tr>
+<tr>
+<td style="text-align: right;">16.875</td>
+<td style="text-align: right;">0.845671</td>
+<td style="text-align: right;">0.980970</td>
+<td style="text-align: right;">0.915735</td>
+</tr>
+<tr>
+<td style="text-align: right;">22.5</td>
+<td style="text-align: right;">0.750000</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">0.853553</td>
+</tr>
+</tbody>
+</table>
+<p>The two output-1 curves coincide through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>11.25</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">11.25^\circ</annotation></semantics></math>. The adaptive receivers exchange rank at approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>13.13034454</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">13.13034454^\circ</annotation></semantics></math>, the solution of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sin(4t)=2\cos(2t)-1</annotation></semantics></math> in the interval from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">\pi/16</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\pi/8</annotation></semantics></math>. Above this crossing, through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\pi/8</annotation></semantics></math>, output 1 wins with adaptation and output 3 wins with a fixed Clifford circuit.</p>
+<h2 id="what-earlier-work-covers">What earlier work covers</h2>
+<p>This section translates the literature survey in the original note, including its links and its search cutoff of 31 December 2026. It distinguishes recoverability, performance of a particular protocol and the optimum over a class of allowed operations. The survey covered papers and public abstracts available to its authors at the time, with close comparisons checked in the texts. It was not an exhaustive priority search. The linked preprints may be unreviewed.</p>
+<h3 id="choosing-a-recoverable-radiation-region">Choosing a recoverable radiation region</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/0708.4025">Hayden and Preskill</a> and <a href="https://arxiv.org/abs/1710.03363">Yoshida and Kitaev</a> study information recovery from an old black hole and decoding with known time evolution, with access to early radiation. The cost of one decoding circuit does not lower-bound the cost of every decoder.</li>
+<li><a href="https://arxiv.org/abs/2312.03838">Rampp and Claeys</a> and <a href="https://arxiv.org/abs/2009.13493">Bao and Kikuchi</a> address the effects of chaos or integrability in local circuits and of noise during storage of early radiation. Here storage is noiseless and we vary the output of one circuit.</li>
+<li><a href="https://arxiv.org/abs/2612.44297">Zhang, Han and Zhang</a>, a December 2026 preprint cited in the original, analyze the fraction of recoverable subsets for a fixed unitary and known output positions in §5.3 and Supplement S5.3. Their examples include a one-qubit message recoverable from any one of an odd number of outputs.</li>
+<li>The <em>price</em> in <a href="https://arxiv.org/abs/1612.00017">Pastawski and Preskill</a> is the smallest size of a region supporting logical information. Equation (41) of <a href="https://doi.org/10.3390/quantum8030090">Ding</a> considers minimum gate counts by region under an error tolerance. The numerical example in §5.4 does not separately retain early radiation.</li>
+</ul>
+<h3 id="which-operations-enable-recovery">Which operations enable recovery?</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2106.15628">Yoshida</a> and <a href="https://arxiv.org/abs/2208.10477">Garcia, Bu and Jaffe</a> cover deterministic recovery with measurements and feedback for Clifford evolution and bounds connecting operator spreading or magic with the fidelity of specific decoding schemes.</li>
+<li><a href="https://arxiv.org/abs/2212.11337">Oliviero et al.</a> and <a href="https://arxiv.org/abs/2212.11338">Leone et al.</a> are particularly close. They use the group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> of Paulis that evolve back to Paulis and a restricted OTOC. Theorem 1 and Eq. (26) of the latter address the performance of a constructed decoder. Here we match achievable scores to upper bounds for each of two classes of operations.</li>
+<li><a href="https://arxiv.org/abs/2612.16042">Bozanic et al.</a>, a December 2026 preprint cited in the original, use the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>-gate cost of preparing a Choi state to upper-bound the complexity of the corresponding unitary. This does not determine the minimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> count after choosing an individual radiation region.</li>
+<li><a href="https://arxiv.org/abs/2311.06133">Yashin and Elovenkova</a> and <a href="https://arxiv.org/abs/2011.11651">Heimendahl et al.</a> study Clifford channels without classical control and the scope of stabilizer operations. Distinguishing operational classes has precedent.</li>
+<li><a href="https://arxiv.org/abs/2603.00235">Sierant and Turkeshi</a> study treatment of measurement outcomes and magic transitions. <a href="https://arxiv.org/abs/2612.20382">Liu, Helsen and Lami</a> study state discrimination and adaptivity. Our comparison concerns a change in the ranking of recovery locations.</li>
+</ul>
+<h2 id="the-six-qubit-circuit">The six-qubit circuit</h2>
+<p>Prepare three Bell pairs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msup><mi mathvariant="normal">Φ</mi><mo>+</mo></msup><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">|\Phi^+\rangle</annotation></semantics></math>, pairing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> with the message <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>, and each old interior qubit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>2</mn></msub><mo>,</mo><msub><mi>B</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">B_2,B_3</annotation></semantics></math> with the corresponding early radiation qubit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>,</mo><msub><mi>E</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">E_2,E_3</annotation></semantics></math>. Number the wires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><msub><mi>B</mi><mn>2</mn></msub><mo>,</mo><msub><mi>B</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">A,B_2,B_3</annotation></semantics></math> from 1 to 3. On <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>2</mn></msub><mo>,</mo><msub><mi>B</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">B_2,B_3</annotation></semantics></math> set</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>X</mi><mo>⊗</mo><mi>Z</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>R</mi><mo>=</mo><mi>Z</mi><mo>⊗</mo><mi>X</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>S</mi><mo>=</mo><mi>P</mi><mi>R</mi><mo>=</mo><mi>Y</mi><mo>⊗</mo><mi>Y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P=X\otimes Z,\qquad R=Z\otimes X,\qquad S=PR=Y\otimes Y.
+</annotation></semantics></math></p>
+<p>Apply</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><mi>I</mi><mo>⊗</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi><mi>P</mi></mrow></msup><msup><mi>e</mi><mrow><mi>i</mi><mi>ϕ</mi><mi>R</mi></mrow></msup><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>,</mo><mi>ϕ</mi><mo>≤</mo><mi>π</mi><mi>/</mi><mn>8</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+U=W[I\otimes e^{i\theta P}e^{i\phi R}],\qquad 0\le\theta,\phi\le\pi/8,
+</annotation></semantics></math></p>
+<p>where the CNOTs in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> run in chronological order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>→</mo><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mo>→</mo><mn>3</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>2</mn><mo>→</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>3</mn><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\to2,\ 1\to3,\ 2\to1,\ 3\to1</annotation></semantics></math>. Give the decoder only output <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>,</mo><msub><mi>E</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">E_2,E_3</annotation></semantics></math>.</p>
+<p>An operation on one side of a Bell pair can be moved to the other by transposition. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">P,R</annotation></semantics></math> are real symmetric and commute, the rotations transfer unchanged to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>,</mo><msub><mi>E</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">E_2,E_3</annotation></semantics></math>. Unrestricted decoders can invert them on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math> and recover perfectly from either choice. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo>:</mo><mi>j</mi><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">I(Q:jE)=2</annotation></semantics></math> bits. The restricted decoders must obey the same operation rules during preprocessing of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>.</p>
+<h3 id="fixed-clifford-circuits">Fixed Clifford circuits</h3>
+<p>Before the rotations, the logical operators carrying the Bell correlations have the following form, with strings in the order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>,</mo><msub><mi>E</mi><mn>2</mn></msub><mo>,</mo><msub><mi>E</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">j,E_2,E_3</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Output</th>
+<th style="text-align: center;">Logical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></th>
+<th style="text-align: center;">Logical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math></th>
+<th style="text-align: center;">Axes anticommuting with both</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">XXX</td>
+<td style="text-align: center;">ZZZ</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">P,R</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">XXI</td>
+<td style="text-align: center;">ZIZ</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>The base decoders concentrate these logical Paulis on the first receiver wire using CNOTs. For output 1 apply <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>→</mo><msub><mi>E</mi><mn>3</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>j</mi><mo>→</mo><msub><mi>E</mi><mn>2</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>E</mi><mn>3</mn></msub><mo>→</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">E_2\to E_3,\ j\to E_2,\ E_3\to j</annotation></semantics></math>. For output 3 apply <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>→</mo><msub><mi>E</mi><mn>2</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>E</mi><mn>3</mn></msub><mo>→</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">j\to E_2,\ E_3\to j</annotation></semantics></math>.</p>
+<p>Conjugation by a rotation splits an anticommuting Pauli into terms with coefficients <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\cos(2\theta)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pm\sin(2\theta)</annotation></semantics></math>, or the corresponding coefficients for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>. Two acting axes produce four different strings. Logical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> stays unchanged. A fixed Clifford pulls each output Pauli back to one Pauli string, bounding each correlation by the largest coefficient magnitude. Bell fidelity is the sum of the identity contribution and the three correlations divided by four. The base decoders attain the three bounds simultaneously, giving</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>F</mi><mn>1</mn><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi></mrow></msubsup><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>F</mi><mn>3</mn><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi></mrow></msubsup><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F_1^{\mathrm{fix}}=\frac{1+\cos(2\theta)\cos(2\phi)}2,\qquad
+F_3^{\mathrm{fix}}=\frac{1+\cos(2\phi)}2.
+</annotation></semantics></math></p>
+<h3 id="measurement-and-conditional-correction">Measurement and conditional correction</h3>
+<p>At output 1 measure only the product <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>Y</mi><mo>⊗</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">S=Y\otimes Y</annotation></semantics></math> on the early radiation. Measuring the two factors separately would be a different protocol. This product commutes with both logical Paulis. Its two outcomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">s=\pm1</annotation></semantics></math> each occur with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>. In that sector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>s</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">R=sP</annotation></semantics></math>, so the effective angle is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>+</mo><mi>s</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\theta+s\phi</annotation></semantics></math>. Subtract the nearest multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\pi/4</annotation></semantics></math> by a Clifford operation. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>ϕ</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\theta=\phi=\pi/8</annotation></semantics></math> the two angles are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\pi/4</annotation></semantics></math> and zero, both correctable exactly.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>F</mi><mn>1</mn><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msubsup><mo>=</mo><mfrac><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>+</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>−</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>F</mi><mn>3</mn><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msubsup><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g(t)=\frac{1+\max(|\cos(2t)|,|\sin(2t)|)}2,\qquad
+F_1^{\mathrm{ad}}=\frac{g(\theta+\phi)+g(\theta-\phi)}2,\qquad
+F_3^{\mathrm{ad}}=g(\phi).
+</annotation></semantics></math></p>
+<p>For the upper bound, in the absence of rotations the base decoder gives a Bell pair times a maximally mixed auxiliary system. Each active axis becomes logical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> times an auxiliary Pauli. The auxiliary Paulis commute. Resolve their joint eigenstates and even give the decoder their eigenvalues. At output 3 the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> axis acts trivially on the logical qubit, leaving only angles <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\pm\phi</annotation></semantics></math>.</p>
+<p>Transpose the logical rotation onto the reference. The remaining optimization is the overlap of a stabilizer mixture with a rotated Bell state. A Clifford undoing the Bell basis takes the target to a rotated one-qubit state times a fixed bit. Among single-qubit stabilizer mixtures the maximum overlap is the largest overlap with any of the six Pauli eigenstates, namely <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(t)</annotation></semantics></math>. The protocols above attain the bound.</p>
+<h2 id="matched-diagnostics-and-the-45-axis-pair-check">Matched diagnostics and the 45-axis-pair check</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> contain those output Paulis <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> for which <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msup><mi>U</mi><mo>†</mo></msup><mi>D</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">H=U^\dagger D U</annotation></semantics></math> is a single Pauli up to sign. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>ϕ</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\theta=\phi=\pi/8</annotation></semantics></math> both outputs give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>I</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">G=\{I,Y\}</annotation></semantics></math>. For message Paulis <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">OTOC</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mi>A</mi><mi>H</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>8</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{OTOC}(A,D)=\operatorname{Tr}(HAHA)/8.
+</annotation></semantics></math></p>
+<p>Averaging over both Pauli sets including identities gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math> at each output. Restricting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math> at each. The coefficient distributions of the evolved Paulis can still differ.</p>
+<p>Keep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> and both angles fixed at this point. Of the 15 nonidentity two-qubit Paulis each commutes with six others. Ignoring signs and order gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>×</mo><mn>6</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">15\times6/2=45</annotation></semantics></math> distinct commuting pairs.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Change on allowing measurement</th>
+<th style="text-align: right;">Pairs</th>
+<th style="text-align: left;">Breakdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Strict reversal</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">3 in favor of output 1, 3 in favor of output 3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Same ordering</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: left;">Same winner under both restrictions</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tie in at least one ordering</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">Excluded from strict reversals</td>
+</tr>
+</tbody>
+</table>
+<p>Across the 90 receiver choices, 12 fidelities rose from 0.75 to 1. The other 78 stayed at 0.853553 (24), 0.728553 (48) or 1 (6). These are counts for a finite family at a specific <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.</p>
+<h3 id="independent-upper-bound-using-the-decoders-choi-state">Independent upper bound using the decoder’s Choi state</h3>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> be the reduced state of the reference and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mo>′</mo></msup><mo>=</mo><mi>j</mi><msub><mi>E</mi><mn>2</mn></msub><msub><mi>E</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">B&#39;=jE_2E_3</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> be the normalized Choi state of the decoder, obtained by applying it to one half of a maximally entangled input. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">a\in\{X,Y,Z\}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> a Pauli string on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mo>′</mo></msup><annotation encoding="application/x-tex">B&#39;</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">[</mo><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>⊗</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><mn>4</mn><mi>F</mi><mo>−</mo><mn>1</mn><mo>=</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>,</mo><mi>p</mi></mrow></munder><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">Tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">[</mo><mi>J</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>⊗</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c(a,p)=\operatorname{Tr}[\rho(a^{\mathsf T}\otimes p)],\qquad
+4F-1=\sum_{a,p}c(a,p)\operatorname{Tr}[J(p^{\mathsf T}\otimes a)].
+</annotation></semantics></math></p>
+<p>With Cliffords, stabilizer ancillas, Pauli measurements and classical control, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> is a mixture of pure stabilizer states. In each pure stabilizer component all Paulis with nonzero expectations commute and those expectations are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm1</annotation></semantics></math>. Thus the maximum sum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>c</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|c|</annotation></semantics></math> over mutually commuting subsets of the Choi Pauli terms upper-bounds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>F</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4F-1</annotation></semantics></math>. Each instance has at most nine nonzero terms. Exhaustive search matches the attained fidelities within numerical tolerance in all 90 cases. This bound need not be tight in general.</p>
+<h2 id="extensions-and-limitations">Extensions and limitations</h2>
+<p><strong>Parity of commuting rotations.</strong> Suppose a larger Clifford circuit initially permits perfect recovery from one output and the early radiation. Add independent commuting Pauli rotations of angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\pi/8</annotation></semantics></math> on the old interior. After transferring them to the early radiation, suppose all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> active rotations have the same logical axis. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi></mrow></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>m</mi><mi>/</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>F</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>m</mi><mspace width="0.222em"></mspace><mtext mathvariant="normal">even</mtext><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>m</mi><mspace width="0.222em"></mspace><mtext mathvariant="normal">odd</mtext><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+F^{\mathrm{fix}}=(1+2^{-m/2})/2,\qquad
+F^{\mathrm{ad}}=\begin{cases}
+1 &amp; m\ \text{even},\\
+(2+\sqrt2)/4 &amp; m\ \text{odd}.
+\end{cases}
+</annotation></semantics></math></p>
+<p>Each of the two perpendicular logical Paulis splits into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>m</mi></msup><annotation encoding="application/x-tex">2^m</annotation></semantics></math> distinct, equally weighted terms. After the base decoder, measuring auxiliary Pauli eigenvalues instead allows the signed angles to be added. Even parity leaves a multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\pi/4</annotation></semantics></math> and odd parity a residual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\pi/8</annotation></semantics></math> after correction. The bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> applies branch by branch. Mixed logical axes require another argument.</p>
+<p><strong>Rotations involving the message.</strong> The original note proposed placing rotations inside the circuit that anticommute with a propagated logical Pauli, then testing equal-size receivers with perfect recovery and matching OTOCs. For three to five interior qubits one can check that the reference and lost outputs form a product, enumerate anticommuting Pauli pairs for fixed circuits, and compare constructive adaptive fidelities with the Choi bound. Leave cases unresolved if the bounds do not order the receivers. The <a href="HP_nonmovable_en.html">follow-up note</a> explores this direction.</p>
+<p><strong>Frequency in other ensembles.</strong> A proposed test would generate independent local and all-to-all circuits and enumerate equal-size, perfectly recoverable output regions within each. Report eligible circuits, total circuits and the fraction with reversals separately. Multiple pairs in one circuit do not constitute independent trials.</p>
+<p><strong>Readout errors.</strong> If the single measured sign is flipped with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>ϕ</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\theta=\phi=\pi/8</annotation></semantics></math>, the wrong correction gives fidelity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>. The mean is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1-p/2</annotation></semantics></math>, exceeding output 3’s 0.853553 when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><msqrt><mn>2</mn></msqrt><mo>≈</mo><mn>0.293</mn></mrow><annotation encoding="application/x-tex">p&lt;1-1/\sqrt2\approx0.293</annotation></semantics></math>. This threshold applies only to the specified one-shot correction. Remeasurement and gate noise would change the optimization.</p>
+<h2 id="reproduce-the-checks">Reproduce the checks</h2>
+<p>From the directory containing <a href="hp_recovery.py">hp_recovery.py</a>, with Python 3 and NumPy, run</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> hp_recovery.py <span class="at">--en</span> <span class="at">--csv</span> angles.csv</span></code></pre></div>
+<p>The script constructs the six-qubit state and reduced density matrices, compares realized scores and analytical bounds on the 101 equal-angle points and an independent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mo>×</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">11\times11</annotation></semantics></math> grid of angle pairs, and enumerates the 45 axis pairs. The absolute tolerance is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\times10^{-11}</annotation></semantics></math>, with zero relative tolerance. The optional CSV contains the equal-angle sweep.</p>
+</body>
+</html>
