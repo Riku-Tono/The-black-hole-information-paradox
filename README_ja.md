@@ -1,0 +1,70 @@
+# Hayden–Preskill 型の情報回収で、どの出力を選ぶか
+
+[English](README.md) · **日本語** · [検証手順](VERIFICATION_ja.md) · [オフライン用 HTML](VERIFICATION_ja.html) · [再現一式の ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.0.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
+
+早期放射に加えて、新しい出力を **1 量子ビットだけ** 受け取れるとする。復号の途中で測定できると、どの出力を選ぶべきかが変わるのだろうか。6 量子ビットの例では、参照系との相互情報量はどちらも 2 ビットなのに、最良の選択が出力 3 から出力 1 に入れ替わる。
+
+| 復号に使える操作 | 出力 1 | 出力 3 | 最良の選択 |
+|---|---:|---:|---|
+| 固定 Clifford 回路 | 0.750000 | **0.853553** | 出力 3 |
+| パウリ測定と結果に応じた Clifford 補正 | **1.000000** | 0.853553 | 出力 1 |
+| 制限なし | 1.000000 | 1.000000 | 同点 |
+
+表の値は元のベル対を回収できる確率。同じ回路について候補を一つずつ評価し、**すべての測定結果**を確率で重み付けする。[導出と検証例](log/verification/HP_recovery_notes.pdf) · [検証コード](log/verification/hp_recovery.py)
+
+## 手元で再現する
+
+ZIP を展開するかリポジトリを取得し、Python 3.13 の環境で、この README があるディレクトリから実行する。
+
+```sh
+python -m pip install -r requirements.txt
+python -B verify.py
+python -B verify.py --recompute
+```
+
+通常の検算に必要な外部パッケージは NumPy のみ。`--recompute` は通常の検算に加え、一時フォルダでブートストラップ区間を含む **27 個の CSV** を再生成して照合し、SymPy でモーメントの式も検算する。成功すると最後に `PASS  All requested numerical checks completed.` と表示される。依存パッケージの導入後はオフラインで動き、コンパイラ・GPU・フォントは不要。
+
+展開したファイルの整合性だけを確認するには `python -B verify.py --manifest-only` を使う。[検証手順](VERIFICATION_ja.md)に期待値、ZIP の再作成法、回路を乱数から再生成する方法をまとめた。
+
+## 首位はどのくらい入れ替わるか
+
+$N$ 量子ビット上の Haar ユニタリーごとに、全 $N-1$ 本の早期放射を使い、$N$ 個の出力のベル忠実度を比較する。両方式とも首位と次点の差が $10^{-10}$ を超え、首位の出力が異なる場合を交代と数える。
+
+| $N$ | 独立な回路数 | 交代数 | 交代率 |
+|---:|---:|---:|---:|
+| 2 | 50,000 | 7,786 | 15.572% |
+| 3 | 50,000 | 21,428 | 42.856% |
+| 4 | 20,000 | 12,188 | 60.940% |
+| 5 | 1,000 | 694 | 69.400% |
+
+これらは有限サイズでの実測値。首位が替わっても、選び直しによる忠実度の改善幅は小さいことがある。[件数と区間](size_scan/output/HP_size_summary.csv) · [順位と忠実度差の解析](size_scan/analysis/analysis_ja.md)
+
+## 残差はどこまで小さくなるか
+
+$d=2^N$ とし、地点 $j$ で最適化した適応復号のベル忠実度を $A_j$、メッセージに関わるパウリ相関の二乗和を $Q_j$ とする。$H=4(A_1-A_2)$ を $D=Q_1-Q_2$ で線形予測し、残る二乗平均を調べる。
+
+$$
+V_d = \min_{\alpha\in\mathbb R}\mathbb E[(H-\alpha D)^2].
+$$
+
+**全適応復号では未解決。** 研究ノートでは $d^{-3}$ のオーダーの下界を導いた。同じオーダーの上界が成立するかは未確定である。$N=6$ の全探索は完了した 4 回路を予備値として扱い、主回帰から除いた。
+
+**提案した 4 条件をすべて満たす制限付きの測定木には反例がある。** 最初の測定軸を最適化し、一方の枝で Clifford 基底、もう一方の枝でパウリ相関を一つ選ぶ。この模型の残差は[解析的な導出](four_conditions/proof_ja.md)によれば $\Theta(1/(d^2\log d))$。図はこの模型と対照を、同じ 25,512 回路で比較した有限サイズの推定値である。
+
+![制限付き測定木の残差と規格化残差。区間は回路単位のブートストラップによる](four_conditions/scaling.png)
+
+[残差データ](four_conditions/residual.csv) · [同一回路での方向微分の比較](four_conditions/probe.csv) · [反例の再現手順](four_conditions/README_ja.md)
+
+## 研究ノート
+
+| 問い | 日本語 | English |
+|---|---|---|
+| メッセージと結合する回転でも順位は逆転するか | [検証ノート](log/verification/HP_nonmovable.pdf) | [Circuit tests](log/verification/HP_nonmovable_en.md) |
+| 受信を 3 量子ビットに固定すると何が変わるか | [整数計数](size_scan/analysis/directions.md) | [Direction counts](size_scan/analysis/directions_en.md) |
+| 忠実度の場所による差はどう変わるか | [Haar 回路](haar_scaling/calculation.md) | [Haar scaling](haar_scaling/calculation_en.md) |
+| 線形射影の後に何が残るか | [残差](residual_scan/results/pilot4/residual_proof.md) | [Residual](residual_scan/results/pilot4/residual_proof_en.md) |
+| 最適な測定木の切り替わりはどう影響するか | [切り替わり](residual_followup/analysis_ja.md) | [Switching](residual_followup/analysis_en.md) |
+| 測定木同士の重なりから何が分かるか | [重なり](tree_correlation/tree_overlap_ja.md) | [Overlap](tree_correlation/tree_overlap_en.md) |
+| 提案した 4 条件で十分か | [反例](four_conditions/proof_ja.md) | [Counterexample](four_conditions/proof_en.md) |
+
+本資料は有限次元の量子情報模型に関する研究ノートで、解析的な導出は外部査読前である。ブラックホール情報パラドックスそのものの解決は主張していない。

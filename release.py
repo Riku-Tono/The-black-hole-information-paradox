@@ -103,7 +103,7 @@ def payload(name, files):
     data = src.read_bytes()
     if name in ("README.md", "README_ja.md"):
         # The extracted package has a per-file manifest instead of a nested ZIP.
-        data = re.sub(r"\[[^\]]+\]\(reproduction\.zip\) · \[SHA-256\]\(reproduction\.zip\.sha256\)",
+        data = re.sub(r"\[[^\]]+\]\((?:https://[^)\s]+/)?reproduction\.zip\) · \[SHA-256\]\(reproduction\.zip\.sha256\)",
                       "[SHA-256](SHA256SUMS)", data.decode("utf-8")).encode("utf-8")
     if src.suffix in (".html", ".md"):
         check_links(Path(name), data.decode("utf-8"), files)
