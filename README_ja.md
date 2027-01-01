@@ -1,6 +1,6 @@
 # Hayden–Preskill 型の情報回収で、どの出力を選ぶか
 
-[![DOI 10.5281/zenodo.25849224](https://zenodo.org/badge/DOI/10.5281/zenodo.25849224.svg)](https://doi.org/10.5281/zenodo.25849224)
+**v1.1.0** [![DOI 10.5281/zenodo.25855042](https://zenodo.org/badge/DOI/10.5281/zenodo.25855042.svg)](https://doi.org/10.5281/zenodo.25855042) · [全版共通 DOI](https://doi.org/10.5281/zenodo.25849224)
 
 [English](README.md) · **日本語** · [検証手順](VERIFICATION_ja.md) · [オフライン用 HTML](VERIFICATION_ja.html) · [再現一式の ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.1.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
 
@@ -104,6 +104,8 @@ $$
 
 ## 引用と再利用
 
-今回の版は Riku Tono, *Which output should a Hayden–Preskill decoder collect?* [v1.1.0](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.1.0)。[全版共通 DOI](https://doi.org/10.5281/zenodo.25849224) · [旧版 v1.0.1 の DOI](https://doi.org/10.5281/zenodo.25849225)
+Tono, R. (2027). *Which output should a Hayden–Preskill decoder collect?* (v1.1.0) [Computer software]. Zenodo. [10.5281/zenodo.25855042](https://doi.org/10.5281/zenodo.25855042)
+
+[GitHub リリース v1.1.0](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.1.0) · [全版共通 DOI](https://doi.org/10.5281/zenodo.25849224) · [旧版 v1.0.1 の DOI](https://doi.org/10.5281/zenodo.25849225)
 
 著者（Riku Tono）が作成したコードには MIT、研究ノート・図表・データには CC BY 4.0 を適用します。詳細は[ライセンス](LICENSE.md)をご覧ください。

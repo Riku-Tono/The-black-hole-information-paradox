@@ -1,6 +1,6 @@
 # Which output should a Hayden–Preskill decoder collect?
 
-[![DOI 10.5281/zenodo.25849224](https://zenodo.org/badge/DOI/10.5281/zenodo.25849224.svg)](https://doi.org/10.5281/zenodo.25849224)
+**v1.1.0** [![DOI 10.5281/zenodo.25855042](https://zenodo.org/badge/DOI/10.5281/zenodo.25855042.svg)](https://doi.org/10.5281/zenodo.25855042) · [DOI for all versions](https://doi.org/10.5281/zenodo.25849224)
 
 **English** · [日本語](README_ja.md) · [Verification guide](VERIFICATION.md) · [Offline HTML](VERIFICATION.html) · [Reproduction ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.1.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
 
@@ -104,6 +104,8 @@ These are research notes on a finite-dimensional quantum information model. The 
 
 ## Citation and reuse
 
-Riku Tono, *Which output should a Hayden–Preskill decoder collect?* [v1.1.0](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.1.0). [All versions DOI](https://doi.org/10.5281/zenodo.25849224) · [Previous release v1.0.1 DOI](https://doi.org/10.5281/zenodo.25849225)
+Tono, R. (2027). *Which output should a Hayden–Preskill decoder collect?* (v1.1.0) [Computer software]. Zenodo. [10.5281/zenodo.25855042](https://doi.org/10.5281/zenodo.25855042)
+
+[GitHub release v1.1.0](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.1.0) · [DOI for all versions](https://doi.org/10.5281/zenodo.25849224) · [DOI for v1.0.1](https://doi.org/10.5281/zenodo.25849225)
 
 Riku Tono licenses the original code under MIT and the original notes, figures, tables and data under CC BY 4.0. See [Licenses](LICENSE.md) for details.
