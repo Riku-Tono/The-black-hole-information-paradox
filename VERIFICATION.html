@@ -55,35 +55,35 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-code span.al { color: #ff0000; font-weight: bold; } 
-code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
-code span.at { color: #7d9029; } 
-code span.bn { color: #40a070; } 
-code span.bu { color: #008000; } 
-code span.cf { color: #007020; font-weight: bold; } 
-code span.ch { color: #4070a0; } 
-code span.cn { color: #880000; } 
-code span.co { color: #60a0b0; font-style: italic; } 
-code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
-code span.do { color: #ba2121; font-style: italic; } 
-code span.dt { color: #902000; } 
-code span.dv { color: #40a070; } 
-code span.er { color: #ff0000; font-weight: bold; } 
-code span.ex { } 
-code span.fl { color: #40a070; } 
-code span.fu { color: #06287e; } 
-code span.im { color: #008000; font-weight: bold; } 
-code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
-code span.kw { color: #007020; font-weight: bold; } 
-code span.op { color: #666666; } 
-code span.ot { color: #007020; } 
-code span.pp { color: #bc7a00; } 
-code span.sc { color: #4070a0; } 
-code span.ss { color: #bb6688; } 
-code span.st { color: #4070a0; } 
-code span.va { color: #19177c; } 
-code span.vs { color: #4070a0; } 
-code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.al { color: #ff0000; font-weight: bold; }
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.at { color: #7d9029; }
+code span.bn { color: #40a070; }
+code span.bu { color: #008000; }
+code span.cf { color: #007020; font-weight: bold; }
+code span.ch { color: #4070a0; }
+code span.cn { color: #880000; }
+code span.co { color: #60a0b0; font-style: italic; }
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.do { color: #ba2121; font-style: italic; }
+code span.dt { color: #902000; }
+code span.dv { color: #40a070; }
+code span.er { color: #ff0000; font-weight: bold; }
+code span.ex { }
+code span.fl { color: #40a070; }
+code span.fu { color: #06287e; }
+code span.im { color: #008000; font-weight: bold; }
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.kw { color: #007020; font-weight: bold; }
+code span.op { color: #666666; }
+code span.ot { color: #007020; }
+code span.pp { color: #bc7a00; }
+code span.sc { color: #4070a0; }
+code span.ss { color: #bb6688; }
+code span.st { color: #4070a0; }
+code span.va { color: #19177c; }
+code span.vs { color: #4070a0; }
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; }
 </style>
   <style type="text/css">html { color: #17364a; background: #f4f7f8; font-size:17px; }
 body { max-width: 51rem; padding: 2.5rem 3.8rem 5rem; margin: 1.4rem auto; background: #fff; font-family: "Yu Gothic UI","Meiryo",sans-serif; line-height: 1.88; }
@@ -142,6 +142,10 @@ code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
 <td>In the extracted release, compare each file with <code>SHA256SUMS</code>. Standard library only.</td>
 </tr>
 <tr>
+<td><code>python -B verify.py --bounds-only</code></td>
+<td>Check 15 finite calculations for the onset bounds and phase correlations. Standard library only.</td>
+</tr>
+<tr>
 <td><code>python -B verify.py</code></td>
 <td>Check the manifest if present, the six-qubit example, ranking counts, integer direction counts, full adaptive regression, restricted-model projections and directional diagnostics. NumPy only.</td>
 </tr>
@@ -154,7 +158,8 @@ code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
 <p>The last two modes finish with <code>PASS  All requested numerical checks completed.</code> A missing file, failed assertion or inconsistent table returns a nonzero exit code. The recomputation starts in an empty temporary directory with no cached bootstrap draws or reference CSVs. It checks headers, row counts and values against the originals. Floating-point comparison allows relative error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math> or absolute error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math>. Paths accept either slash convention. The scripts also contain stricter checks for individual identities.</p>
 <p>The suite reuses stored optimized scores. It does not repeat the entire native search, test every exploratory script, or certify the mathematical proofs. The direct simulation and native checks below are separate.</p>
 <h2 id="uniform-open-chain">Uniform open chain</h2>
-<p>Run <code>python -B verify.py --open-chain</code> for the standard checks plus the four-site example, the interval certificates for two to four sites, the rational examples and phase checks, and the six first onsets at lengths 5 through 10. Combine it with <code>--recompute</code> to also regenerate the 27 tables. The <a href="open_chain/README.md">open-chain guide</a> gives individual commands and expected results.</p>
+<p>For the <a href="open_chain/exponential/synthesis_en.html">new waiting-time results</a>, run <code>python -B verify.py --bounds-only</code>. Expect <code>PASS  15 checks of onset bounds and phase correlations.</code> The scripts check rational inequalities, identities on finite groups and numerical examples. Run <a href="open_chain/exponential/check_dilation.py">check_dilation.py</a> and <a href="open_chain/exponential/check_cap.py">check_cap.py</a> individually to see the comparisons for the onset coefficient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.14128</mn><annotation encoding="application/x-tex">0.14128</annotation></semantics></math> and the phase-error bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0458</mn><annotation encoding="application/x-tex">0.0458</annotation></semantics></math>. The <a href="open_chain/exponential/onset_bias_ja.html">Japanese report</a> gives the assumptions and proofs.</p>
+<p>Run <code>python -B verify.py --open-chain</code> for the standard checks, the four-site example, the interval certificates for two to four sites, the rational examples and phase checks, the six first onsets at lengths 5 through 10 and all 15 checks above. Combine it with <code>--recompute</code> to also regenerate the 27 tables. The <a href="open_chain/README.md">open-chain guide</a> gives individual commands and expected results.</p>
 <p>This option builds C++17 code in temporary directories. Use MSVC x64 on Windows and set <code>VCVARS64</code> to the path of <code>vcvars64.bat</code> if necessary. On other systems use a 64-bit GCC or Clang with signed 128-bit integers and arithmetic right shift for negative integers. Set <code>CXX</code> to the compiler name if it differs from <code>c++</code>.</p>
 <p>The interval checks enclose each physical onset within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>20</mn></mrow></msup><annotation encoding="application/x-tex">10^{-20}</annotation></semantics></math>. They test the finite computations in the notes. The asymptotic arguments await peer review, and an exponential lower bound on the first waiting time remains open.</p>
 <h2 id="expected-results">Expected results</h2>

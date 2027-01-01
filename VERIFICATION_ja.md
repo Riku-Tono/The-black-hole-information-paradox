@@ -9,6 +9,7 @@
 | コマンド | 確認する内容 |
 |---|---|
 | `python -B verify.py --manifest-only` | ZIP の展開後に、各ファイルを `SHA256SUMS` と照合する。標準ライブラリのみ。 |
+| `python -B verify.py --bounds-only` | 初回時刻の下界と位相の相関に関する検算 15 本を実行する。標準ライブラリのみ。 |
 | `python -B verify.py` | 一覧があればハッシュを確認し、6 量子ビットの例、順位の集計、方向の整数計数、全適応復号の回帰、制限付き模型の射影と方向微分を検算する。外部パッケージは NumPy のみ。 |
 | `python -B verify.py --recompute` | 通常の検算に加え、保存標本とコードからブートストラップ区間を含む 27 個の CSV を再生成して照合する。式の検算に SymPy を使う。 |
 
@@ -17,6 +18,8 @@
 集計には保存済みの最適得点を利用する。すべての全探索や探索的なプログラムの再実行、解析的な証明の正しさの保証までは含まない。乱数からの再生成は末尾を参照。
 
 ## 一様開放鎖の検証
+
+今回の[初回時刻と位相の偏り](open_chain/exponential/onset_bias_ja.md)に関する検算は `python -B verify.py --bounds-only` で実行する。成功すると最後に `PASS  15 checks of onset bounds and phase correlations.` と表示される。有理数による不等式の比較、有限群の恒等式、数値例を確認する。[初回時刻の係数 $0.14128$](open_chain/exponential/check_dilation.py) と[位相誤差の下界 $0.0458$](open_chain/exponential/check_cap.py) は個別に実行すると途中の値も確認できる。[証明 7 編の HTML](open_chain/exponential/onset_bias_ja.html) · [English overview](open_chain/exponential/synthesis_en.md)
 
 追加で `python -B verify.py --open-chain` を実行すると、通常の検算に続いて次を確認する。`--recompute` と併用できる。C++17 コンパイラが必要で、ビルドは一時フォルダ内で行う。Windows では MSVC x64 を使い、必要なら `VCVARS64` に `vcvars64.bat` のパスを指定する。他の環境では `CXX` に符号付き 128 ビット整数と負数の算術右シフトに対応した 64 ビットの GCC または Clang を指定する。既定値は `c++`。
 
@@ -27,6 +30,7 @@
 | `python -B open_chain/all_lengths/certificate.py` と `python -B open_chain/all_lengths/crosscheck.py` | [全鎖長の証明](open_chain/all_lengths/README_ja.md)に関する有理時刻の例と目標位相、係数の独立検算。 |
 | `python -B open_chain/exponential/target.py` | [指数上界の定数の改善](open_chain/exponential/sharper_ja.md)に使う 4 つの剰余類。 |
 | `python -B open_chain/exponential/onsets.py` | [初回の境界](open_chain/exponential/onsets_ja.md)を鎖長 5〜10 で幅 $10^{-20}$ の区間に特定。 |
+| `python -B verify.py --bounds-only` | 上記 15 本をすべて実行。[初回時刻の下界](open_chain/exponential/dilation_ja.md)、[初回以前の偏り](open_chain/exponential/precursors_ja.md)、[位相誤差](open_chain/exponential/cap_ja.md)などの有限計算。 |
 
 [初回の待ち時間の上下界](open_chain/exponential/README_ja.md)は物理時刻の評価である。初回の指数下界は未解決。これらの検算は一般の解析証明の査読に代わるものではない。
 

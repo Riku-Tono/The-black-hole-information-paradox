@@ -1,5 +1,16 @@
 # 遠端の適応利得　初回時刻の指数上界と最長待ち時間
 
+**続編の案内**　式 (1) の初回下界の係数は、[続編の証明](dilation_ja.md)で $1/10$ から $0.14128$ に改善した。[最新の概要](onset_bias_ja.md) · [English overview](synthesis_en.md) · [検証手順](../../VERIFICATION_ja.md)
+
+| 研究の順序 | 本文 | オフライン版 |
+|---|---|---|
+| 1 | 指数上界と最長待ち時間（本稿） | [HTML](proof_ja.html) |
+| 2 | [初回下界と高精度の再集束](first_lower_ja.md) | [HTML](first_lower_ja.html) |
+| 3 | [粗い位相の一致](coarse_ja.md) | [HTML](coarse_ja.html) |
+| 4 | [初回まで利得がゼロであることから従う制約](history_ja.md) | [HTML](history_ja.html) |
+| 5 | [複数時刻の合成](synthesis_ja.md) | [HTML](synthesis_ja.html) |
+| 6 | [初回以前の偏りと合成の条件](onset_bias_ja.md) | [HTML](onset_bias_ja.html) |
+
 **結論**　時刻 0 からの初回について、指数上界が成立する。指数下界と、それを否定する反例は得られていない。一方、開始時刻を動かしたときの最長待ち時間には、指数の上下界がそろう。
 
 [前稿](../waiting/README_ja.md)と同じ一様開放鎖を考える。時間単位を固定し、入力・参照と残りの各入力・早期放射をそれぞれベル対に準備する。入力側の発展は

@@ -9,6 +9,7 @@ Run from the directory containing this file. Use Python 3.13 with assertions ena
 | Command | What it checks |
 |---|---|
 | `python -B verify.py --manifest-only` | In the extracted release, compare each file with `SHA256SUMS`. Standard library only. |
+| `python -B verify.py --bounds-only` | Check 15 finite calculations for the onset bounds and phase correlations. Standard library only. |
 | `python -B verify.py` | Check the manifest if present, the six-qubit example, ranking counts, integer direction counts, full adaptive regression, restricted-model projections and directional diagnostics. NumPy only. |
 | `python -B verify.py --recompute` | Run the previous checks and rebuild 27 CSV files, including circuit bootstrap intervals, from the supplied samples and code. Adds SymPy. |
 
@@ -18,7 +19,9 @@ The suite reuses stored optimized scores. It does not repeat the entire native s
 
 ## Uniform open chain
 
-Run `python -B verify.py --open-chain` for the standard checks plus the four-site example, the interval certificates for two to four sites, the rational examples and phase checks, and the six first onsets at lengths 5 through 10. Combine it with `--recompute` to also regenerate the 27 tables. The [open-chain guide](open_chain/README.md) gives individual commands and expected results.
+For the [new waiting-time results](open_chain/exponential/synthesis_en.md), run `python -B verify.py --bounds-only`. Expect `PASS  15 checks of onset bounds and phase correlations.` The scripts check rational inequalities, identities on finite groups and numerical examples. Run [check_dilation.py](open_chain/exponential/check_dilation.py) and [check_cap.py](open_chain/exponential/check_cap.py) individually to see the comparisons for the onset coefficient $0.14128$ and the phase-error bound $0.0458$. The [Japanese report](open_chain/exponential/onset_bias_ja.html) gives the assumptions and proofs.
+
+Run `python -B verify.py --open-chain` for the standard checks, the four-site example, the interval certificates for two to four sites, the rational examples and phase checks, the six first onsets at lengths 5 through 10 and all 15 checks above. Combine it with `--recompute` to also regenerate the 27 tables. The [open-chain guide](open_chain/README.md) gives individual commands and expected results.
 
 This option builds C++17 code in temporary directories. Use MSVC x64 on Windows and set `VCVARS64` to the path of `vcvars64.bat` if necessary. On other systems use a 64-bit GCC or Clang with signed 128-bit integers and arithmetic right shift for negative integers. Set `CXX` to the compiler name if it differs from `c++`.
 

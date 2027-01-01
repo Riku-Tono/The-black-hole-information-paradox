@@ -1,8 +1,8 @@
 # Which output should a Hayden–Preskill decoder collect?
 
-**v1.1.0** [![DOI 10.5281/zenodo.25855042](https://zenodo.org/badge/DOI/10.5281/zenodo.25855042.svg)](https://doi.org/10.5281/zenodo.25855042) · [DOI for all versions](https://doi.org/10.5281/zenodo.25849224)
+**[v1.2.0](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.2.0)** · [![DOI for all versions 10.5281/zenodo.25849224](https://zenodo.org/badge/DOI/10.5281/zenodo.25849224.svg)](https://doi.org/10.5281/zenodo.25849224)
 
-**English** · [日本語](README_ja.md) · [Verification guide](VERIFICATION.md) · [Offline HTML](VERIFICATION.html) · [Reproduction ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.1.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
+**English** · [日本語](README_ja.md) · [Verification guide](VERIFICATION.md) · [Offline HTML](VERIFICATION.html) · [Reproduction ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.2.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
 
 A decoder receives the early radiation and **one** new output qubit. Can a measurement change which output it should choose? In a six-qubit circuit the answer is yes. The best choice changes from output 3 to output 1, even though both choices carry two bits of mutual information with the reference.
 
@@ -28,7 +28,9 @@ The first check needs only NumPy. The second includes the first and rebuilds **2
 
 To check only the files in an extracted ZIP, run `python -B verify.py --manifest-only`. See the [verification guide](VERIFICATION.md) for expected values, archive rebuilding and the separate steps to regenerate circuits.
 
-**To include the open-chain results**, use a C++17 compiler and run `python -B verify.py --open-chain`. This also checks the four-site comparison, finite computations for the length classification and six first onsets. [Setup and individual commands](open_chain/README.md)
+Run **`python -B verify.py --bounds-only`** for the 15 checks of the new waiting-time and phase calculations. These use only the Python standard library.
+
+**To include the full open-chain suite**, use a C++17 compiler and run `python -B verify.py --open-chain`. This also checks the four-site comparison, finite computations for the length classification and six first onsets. [Setup and individual commands](open_chain/README.md)
 
 ## How often does the winner change?
 
@@ -80,13 +82,19 @@ What if the receiver must collect the far end $N-1$? Optimizing both decoders se
 
 Write $\Delta_N=A_{N-1}-F_{N-1}$ for the adaptive gain at the far end. The first onset $\tau_N=\inf\{t>0:\Delta_N(t)>0\}$ is a boundary in **physical evolution time**. The gain is still zero at the boundary. The [interval calculations](open_chain/exponential/onsets_ja.md) enclose each onset for $N=5,\ldots,10$ within $10^{-20}$. The wait drops from about 3,559,893 for seven sites to 52,322 for eight.
 
-For sufficiently large $N$, with $M=2N+1$, the [research notes](open_chain/exponential/README_ja.md) derive
+For sufficiently large $N$, with $M=2N+1$, the [updated notes](open_chain/exponential/synthesis_en.md) derive
 
 $$
-\exp\!\left(\frac{(\ln M)^{3/2}}{10}\right)\le \tau_N < 128^{M/2}< e^{5N}.
+\exp\!\left(0.14128\,(\ln M)^{3/2}\right)\le \tau_N < 128^{M/2}< e^{5N}.
 $$
 
 This rules out any fixed polynomial wait. **An exponential lower bound on the first wait remains open.** The [longest zero-gain intervals](open_chain/exponential/gaps_ja.md) have exponential scale and can start far from zero. The upper bound relies on a preprint and the sharper constant uses computer assistance. These results await external peer review.
+
+### What happens before the first onset?
+
+For sufficiently large $N$, at least $M/5000$ distinct times between $0.0004\tau_N$ and $0.2\tau_N$ carry a detectable bias in low Fourier modes. Moving each time back by at most one time unit makes modes 2, 4 and 6 simultaneously bounded away from zero. Even a single cosine in the phase can generate many Fourier coefficients in its exponential. Finding the three coefficients therefore leaves open whether the phases can be combined to give earlier positive gain.
+
+[English overview](open_chain/exponential/synthesis_en.md) · [Offline HTML](open_chain/exponential/synthesis_en.html) · [Japanese proofs](open_chain/exponential/onset_bias_ja.md)
 
 ## Research notes
 
@@ -104,8 +112,8 @@ These are research notes on a finite-dimensional quantum information model. The 
 
 ## Citation and reuse
 
-Tono, R. (2027). *Which output should a Hayden–Preskill decoder collect?* (v1.1.0) [Computer software]. Zenodo. [10.5281/zenodo.25855042](https://doi.org/10.5281/zenodo.25855042)
+Tono, R. (2027). *Which output should a Hayden–Preskill decoder collect?* (v1.2.0) [Computer software]. [GitHub](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.2.0)
 
-[GitHub release v1.1.0](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.1.0) · [DOI for all versions](https://doi.org/10.5281/zenodo.25849224) · [DOI for v1.0.1](https://doi.org/10.5281/zenodo.25849225)
+[v1.1.0 DOI](https://doi.org/10.5281/zenodo.25855042) · [DOI for all versions](https://doi.org/10.5281/zenodo.25849224) · [DOI for v1.0.1](https://doi.org/10.5281/zenodo.25849225)
 
 Riku Tono licenses the original code under MIT and the original notes, figures, tables and data under CC BY 4.0. See [Licenses](LICENSE.md) for details.

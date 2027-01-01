@@ -63,6 +63,7 @@ def render_notes(guides_only=False):
     titles = {
         "VERIFICATION": "Verification and reproduction",
         "VERIFICATION_ja": "検証と再現の手順",
+        "open_chain/exponential/synthesis_en": "What must happen before adaptive decoding first helps?",
         "log/verification/HP_recovery_notes_en": "When measurement reverses the preferred output",
         "log/verification/HP_nonmovable_en": "Ranking reversals beyond rotations on early radiation",
         "size_scan/analysis/analysis_en": "Recovery fidelity and rank reversals across radiation sites",
@@ -73,7 +74,7 @@ def render_notes(guides_only=False):
         "tree_correlation/tree_overlap_en": "Optimal tree overlap and divergence of the scaled residual",
     }
     for stem, title in titles.items():
-        if guides_only and not stem.startswith("VERIFICATION"):
+        if guides_only and not (stem.startswith("VERIFICATION") or stem.endswith("/synthesis_en")):
             continue
         src = ROOT / (stem + ".md")
         css = src.parent / "theme.css"
@@ -83,7 +84,8 @@ def render_notes(guides_only=False):
         if body.startswith("# "):
             title, body = body[2:].split("\n", 1)
         for name in ("directions_en", "HP_recovery_notes_en", "HP_nonmovable_en",
-                     "VERIFICATION", "VERIFICATION_ja"):
+                     "VERIFICATION", "VERIFICATION_ja", "open_chain/exponential/synthesis_en",
+                     "open_chain/exponential/onset_bias_ja", "synthesis_ja", "onset_bias_ja"):
             body = body.replace(f"]({name}.md)", f"]({name}.html)")
         body = re.sub(r"\\tag\{(\d+)\}", r"\\qquad (\1)", body)
         lang = "ja" if stem.endswith("_ja") else "en"
@@ -95,7 +97,9 @@ def render_notes(guides_only=False):
         html = result.stdout.decode("utf-8")
         if "$" in html or "<merror" in html or html.count('<math display="block"') != body.count("$$")//2:
             raise ValueError(f"Check math in {stem}")
-        src.with_suffix(".html").write_bytes(result.stdout)
+        # Pandoc on Windows emits CRLF and may pad its syntax-highlighting CSS.
+        html = re.sub(r"(?m)^(code span\.[^\n]+?})[ \t]+$", r"\1", html.replace("\r\n", "\n"))
+        src.with_suffix(".html").write_text(html, encoding="utf-8", newline="\n")
         print(stem, html.count("<math "), "expressions")
 
 
@@ -149,7 +153,7 @@ def build():
 if __name__ == "__main__":
     ap = ArgumentParser(description=__doc__)
     ap.add_argument("--html", action="store_true", help="Regenerate English reports first using Pandoc")
-    ap.add_argument("--guides", action="store_true", help="Regenerate only the two verification guides before packaging")
+    ap.add_argument("--guides", action="store_true", help="Regenerate the verification guides and English onset overview")
     args = ap.parse_args()
     if args.html or args.guides:
         render_notes(guides_only=not args.html)

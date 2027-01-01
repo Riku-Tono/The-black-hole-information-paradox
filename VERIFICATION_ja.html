@@ -55,35 +55,35 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-code span.al { color: #ff0000; font-weight: bold; } 
-code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
-code span.at { color: #7d9029; } 
-code span.bn { color: #40a070; } 
-code span.bu { color: #008000; } 
-code span.cf { color: #007020; font-weight: bold; } 
-code span.ch { color: #4070a0; } 
-code span.cn { color: #880000; } 
-code span.co { color: #60a0b0; font-style: italic; } 
-code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
-code span.do { color: #ba2121; font-style: italic; } 
-code span.dt { color: #902000; } 
-code span.dv { color: #40a070; } 
-code span.er { color: #ff0000; font-weight: bold; } 
-code span.ex { } 
-code span.fl { color: #40a070; } 
-code span.fu { color: #06287e; } 
-code span.im { color: #008000; font-weight: bold; } 
-code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
-code span.kw { color: #007020; font-weight: bold; } 
-code span.op { color: #666666; } 
-code span.ot { color: #007020; } 
-code span.pp { color: #bc7a00; } 
-code span.sc { color: #4070a0; } 
-code span.ss { color: #bb6688; } 
-code span.st { color: #4070a0; } 
-code span.va { color: #19177c; } 
-code span.vs { color: #4070a0; } 
-code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.al { color: #ff0000; font-weight: bold; }
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.at { color: #7d9029; }
+code span.bn { color: #40a070; }
+code span.bu { color: #008000; }
+code span.cf { color: #007020; font-weight: bold; }
+code span.ch { color: #4070a0; }
+code span.cn { color: #880000; }
+code span.co { color: #60a0b0; font-style: italic; }
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.do { color: #ba2121; font-style: italic; }
+code span.dt { color: #902000; }
+code span.dv { color: #40a070; }
+code span.er { color: #ff0000; font-weight: bold; }
+code span.ex { }
+code span.fl { color: #40a070; }
+code span.fu { color: #06287e; }
+code span.im { color: #008000; font-weight: bold; }
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.kw { color: #007020; font-weight: bold; }
+code span.op { color: #666666; }
+code span.ot { color: #007020; }
+code span.pp { color: #bc7a00; }
+code span.sc { color: #4070a0; }
+code span.ss { color: #bb6688; }
+code span.st { color: #4070a0; }
+code span.va { color: #19177c; }
+code span.vs { color: #4070a0; }
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; }
 </style>
   <style type="text/css">html { color: #17364a; background: #f4f7f8; font-size:17px; }
 body { max-width: 51rem; padding: 2.5rem 3.8rem 5rem; margin: 1.4rem auto; background: #fff; font-family: "Yu Gothic UI","Meiryo",sans-serif; line-height: 1.88; }
@@ -142,6 +142,10 @@ code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
 <td>ZIP の展開後に、各ファイルを <code>SHA256SUMS</code> と照合する。標準ライブラリのみ。</td>
 </tr>
 <tr>
+<td><code>python -B verify.py --bounds-only</code></td>
+<td>初回時刻の下界と位相の相関に関する検算 15 本を実行する。標準ライブラリのみ。</td>
+</tr>
+<tr>
 <td><code>python -B verify.py</code></td>
 <td>一覧があればハッシュを確認し、6 量子ビットの例、順位の集計、方向の整数計数、全適応復号の回帰、制限付き模型の射影と方向微分を検算する。外部パッケージは NumPy のみ。</td>
 </tr>
@@ -154,6 +158,7 @@ code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
 <p>下の 2 通りは成功すると最後に <code>PASS  All requested numerical checks completed.</code> と表示される。ファイルの欠落や数値の不一致、検算の失敗があれば終了コードが 0 以外になる。再集計は以前のキャッシュや比較元の CSV を置かない一時フォルダで実行する。列名、行数、各値を照合し、浮動小数点数には相対誤差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math> または絶対誤差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math> を許す。パス区切りは Windows と他の環境の違いを許容する。式ごとにさらに厳しい検査もある。</p>
 <p>集計には保存済みの最適得点を利用する。すべての全探索や探索的なプログラムの再実行、解析的な証明の正しさの保証までは含まない。乱数からの再生成は末尾を参照。</p>
 <h2 id="一様開放鎖の検証">一様開放鎖の検証</h2>
+<p>今回の<a href="open_chain/exponential/onset_bias_ja.html">初回時刻と位相の偏り</a>に関する検算は <code>python -B verify.py --bounds-only</code> で実行する。成功すると最後に <code>PASS  15 checks of onset bounds and phase correlations.</code> と表示される。有理数による不等式の比較、有限群の恒等式、数値例を確認する。<a href="open_chain/exponential/check_dilation.py">初回時刻の係数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.14128</mn><annotation encoding="application/x-tex">0.14128</annotation></semantics></math></a> と<a href="open_chain/exponential/check_cap.py">位相誤差の下界 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0458</mn><annotation encoding="application/x-tex">0.0458</annotation></semantics></math></a> は個別に実行すると途中の値も確認できる。<a href="open_chain/exponential/onset_bias_ja.html">証明 7 編の HTML</a> · <a href="open_chain/exponential/synthesis_en.html">English overview</a></p>
 <p>追加で <code>python -B verify.py --open-chain</code> を実行すると、通常の検算に続いて次を確認する。<code>--recompute</code> と併用できる。C++17 コンパイラが必要で、ビルドは一時フォルダ内で行う。Windows では MSVC x64 を使い、必要なら <code>VCVARS64</code> に <code>vcvars64.bat</code> のパスを指定する。他の環境では <code>CXX</code> に符号付き 128 ビット整数と負数の算術右シフトに対応した 64 ビットの GCC または Clang を指定する。既定値は <code>c++</code>。</p>
 <table>
 <colgroup>
@@ -186,6 +191,10 @@ code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
 <tr>
 <td><code>python -B open_chain/exponential/onsets.py</code></td>
 <td><a href="open_chain/exponential/onsets_ja.md">初回の境界</a>を鎖長 5〜10 で幅 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>20</mn></mrow></msup><annotation encoding="application/x-tex">10^{-20}</annotation></semantics></math> の区間に特定。</td>
+</tr>
+<tr>
+<td><code>python -B verify.py --bounds-only</code></td>
+<td>上記 15 本をすべて実行。<a href="open_chain/exponential/dilation_ja.md">初回時刻の下界</a>、<a href="open_chain/exponential/precursors_ja.md">初回以前の偏り</a>、<a href="open_chain/exponential/cap_ja.md">位相誤差</a>などの有限計算。</td>
 </tr>
 </tbody>
 </table>

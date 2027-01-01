@@ -62,12 +62,14 @@ Let $\tau_N=\inf\{t>0:\Delta_N(t)>0\}$. Here $t$ is the physical evolution time.
 The six values fluctuate sharply. The general bounds come from a separate argument. With $M=2N+1$, the notes derive, for all sufficiently large $N$,
 
 $$
-\exp\!\left(\frac{(\ln M)^{3/2}}{10}\right)\le \tau_N <128^{M/2}<e^{5N}.
+\exp\!\left(0.14128\,(\ln M)^{3/2}\right)\le \tau_N <128^{M/2}<e^{5N}.
 $$
 
-The [lower bound](exponential/lower_ja.md) rules out every fixed polynomial in $N$. The [exponential upper bound](exponential/README_ja.md) uses Theorem 1.2 of the [Letwin–Reis–Rothvoss preprint, version 2](https://arxiv.org/abs/2610.29238v2). The [sharper constant](exponential/sharper_ja.md) also uses four rational computations. These results refine the [earlier waiting-time bounds](waiting/README_ja.md).
+The [improved lower bound](exponential/dilation_ja.md) rules out every fixed polynomial in $N$. The [exponential upper bound](exponential/README_ja.md) uses Theorem 1.2 of the [Letwin–Reis–Rothvoss preprint, version 2](https://arxiv.org/abs/2610.29238v2). The [sharper constant](exponential/sharper_ja.md) also uses four rational computations. These results refine the [earlier waiting-time bounds](waiting/README_ja.md).
 
 **Is the first wait at least $e^{cN}$ for some $c>0$ and all sufficiently large $N$?** This remains open. The [long-time analysis](exponential/gaps_ja.md) gives an exponentially small fraction of time with positive gain, $\exp(-\Theta(N))$, and an exponentially large supremum of zero-gain interval lengths, $\exp(\Theta(N))$. A long interval can start far from time zero, so its length gives no such lower bound on the first wait.
+
+The [follow-up notes](exponential/synthesis_en.md) track the Fourier coefficients that must appear before the first onset. They give conditions under which earlier phases could be combined to produce positive gain, and explain why the observed coefficients alone leave a gap in that argument. [English HTML](exponential/synthesis_en.html) · [Japanese proofs](exponential/onset_bias_ja.html)
 
 ## Reproduce the checks
 
@@ -79,11 +81,14 @@ Run the commands from this directory (`open_chain/`). Use Python 3.13 with asser
 python -B all_lengths/certificate.py
 python -B all_lengths/crosscheck.py
 python -B exponential/target.py
+python -B ../verify.py --bounds-only
 ~~~
 
 The [certificate](all_lengths/certificate.py) prints `time` for positive-gain examples at specified times for $N=5,\ldots,10$ and `target` for selected phase configurations. A time example can occur after the first onset. A phase configuration alone does not specify a physical time. Use the optional argument `--targets 11 22 52` to select lengths for the phase checks.
 
 The [cross-check](all_lengths/crosscheck.py) tests the coefficient conditions for $N=8,\ldots,10000$ and compares two implementations at $N=8,\ldots,39$ and $52$. The [upper-bound check](exponential/target.py) finishes with `PASS: four residue classes`. These programs check finite computations used in the arguments. The general implications are in the linked proofs.
+
+The last command runs 15 scripts on bounds, shifts and phase correlations. Among them, [check_dilation.py](exponential/check_dilation.py) checks the constant $0.14128$ and [check_cap.py](exponential/check_cap.py) checks the phase-error estimate over 750 intervals. The full command from the project root, `python -B verify.py --open-chain`, includes these checks.
 
 ### Checks that compile C++17 in a temporary directory
 

@@ -1,8 +1,8 @@
 # Hayden–Preskill 型の情報回収で、どの出力を選ぶか
 
-**v1.1.0** [![DOI 10.5281/zenodo.25855042](https://zenodo.org/badge/DOI/10.5281/zenodo.25855042.svg)](https://doi.org/10.5281/zenodo.25855042) · [全版共通 DOI](https://doi.org/10.5281/zenodo.25849224)
+**[v1.2.0](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.2.0)** · [![全版共通 DOI 10.5281/zenodo.25849224](https://zenodo.org/badge/DOI/10.5281/zenodo.25849224.svg)](https://doi.org/10.5281/zenodo.25849224)
 
-[English](README.md) · **日本語** · [検証手順](VERIFICATION_ja.md) · [オフライン用 HTML](VERIFICATION_ja.html) · [再現一式の ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.1.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
+[English](README.md) · **日本語** · [検証手順](VERIFICATION_ja.md) · [オフライン用 HTML](VERIFICATION_ja.html) · [再現一式の ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.2.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
 
 早期放射に加えて、新しい出力を **1 量子ビットだけ** 受け取れるとする。復号の途中で測定できると、どの出力を選ぶべきかが変わるのだろうか。6 量子ビットの例では、参照系との相互情報量はどちらも 2 ビットなのに、最良の選択が出力 3 から出力 1 に入れ替わる。
 
@@ -28,7 +28,9 @@ python -B verify.py --recompute
 
 展開したファイルの整合性だけを確認するには `python -B verify.py --manifest-only` を使う。[検証手順](VERIFICATION_ja.md)に期待値、ZIP の再作成法、回路を乱数から再生成する方法をまとめた。
 
-**開放鎖の結果も検証する場合**は、C++17 のコンパイラを用意して `python -B verify.py --open-chain` を実行する。4 量子ビットでの受信先の比較、鎖長の分類に用いた有限計算、初回時刻 6 件を検証する。[手順と必要な環境](VERIFICATION_ja.md)
+**`python -B verify.py --bounds-only`** で今回の待ち時間と位相に関する検算 15 本をまとめて実行できる。Python 標準ライブラリのみで動く。
+
+**開放鎖の結果をまとめて検証する場合**は、C++17 のコンパイラを用意して `python -B verify.py --open-chain` を実行する。4 量子ビットでの受信先の比較、鎖長の分類に用いた有限計算、初回時刻 6 件を検証する。[手順と必要な環境](VERIFICATION_ja.md)
 
 ## 首位はどのくらい入れ替わるか
 
@@ -80,13 +82,19 @@ $$
 
 遠端での適応利得を $\Delta_N=A_{N-1}-F_{N-1}$ とし、初めて正になる境界を $\tau_N=\inf\{t>0:\Delta_N(t)>0\}$ とする。ここで $t$ は**ハミルトニアンによる発展の物理時刻**で、境界そのものでは利得はまだゼロである。[区間検証](open_chain/exponential/onsets_ja.md)で $N=5,\ldots,10$ の各境界を幅 $10^{-20}$ に絞った。7 量子ビットでは約 356 万、8 量子ビットでは約 5.23 万と、鎖を長くしても待ち時間は短くなり得る。
 
-$M=2N+1$ とすると、[研究ノート](open_chain/exponential/README_ja.md)では十分大きい全ての $N$ に対して次の評価を導いた。
+$M=2N+1$ とすると、[最新の研究ノート](open_chain/exponential/onset_bias_ja.md)では十分大きい全ての $N$ に対して次の評価を導いた。
 
 $$
-\exp\!\left(\frac{(\ln M)^{3/2}}{10}\right)\le \tau_N < 128^{M/2}< e^{5N}.
+\exp\!\left(0.14128\,(\ln M)^{3/2}\right)\le \tau_N < 128^{M/2}< e^{5N}.
 $$
 
 どの固定次数の多項式時間でも足りない。**初回の待ち時間に指数下界が成り立つかは未解決**である。[利得ゼロが続く区間の長さの上限](open_chain/exponential/gaps_ja.md)は指数オーダーだが、その区間は時刻 0 から離れたところにも現れる。上界にはプレプリントの定理を、定数の改善には計算機援用を用いた。いずれも外部査読前の結果である。
+
+### 初回より前に何が起きるか
+
+十分大きい $N$ では、$0.0004\tau_N$ から $0.2\tau_N$ までの間に、低い周波数に偏りが現れる時刻が少なくとも $M/5000$ 個ある。それぞれの時刻から高々 1 だけ遡ると、周波数 2、4、6 の Fourier 係数の絶対値が同時に一定以上になる。位相に余弦が一つしかなくても、複素指数を取ると多数の Fourier 係数が現れる。この三つの偏りから、より早く正の利得を生むために必要な位相の条件が従うかは分かっていない。
+
+[最新の結果と証明](open_chain/exponential/onset_bias_ja.md) · [全 7 編の HTML](open_chain/exponential/onset_bias_ja.html) · [下界の導出](open_chain/exponential/dilation_ja.md) · [English overview](open_chain/exponential/synthesis_en.md)
 
 ## 研究ノート
 
@@ -104,8 +112,8 @@ $$
 
 ## 引用と再利用
 
-Tono, R. (2027). *Which output should a Hayden–Preskill decoder collect?* (v1.1.0) [Computer software]. Zenodo. [10.5281/zenodo.25855042](https://doi.org/10.5281/zenodo.25855042)
+Tono, R. (2027). *Which output should a Hayden–Preskill decoder collect?* (v1.2.0) [Computer software]. [GitHub](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.2.0)
 
-[GitHub リリース v1.1.0](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.1.0) · [全版共通 DOI](https://doi.org/10.5281/zenodo.25849224) · [旧版 v1.0.1 の DOI](https://doi.org/10.5281/zenodo.25849225)
+[v1.1.0 DOI](https://doi.org/10.5281/zenodo.25855042) · [全版共通 DOI](https://doi.org/10.5281/zenodo.25849224) · [旧版 v1.0.1 の DOI](https://doi.org/10.5281/zenodo.25849225)
 
 著者（Riku Tono）が作成したコードには MIT、研究ノート・図表・データには CC BY 4.0 を適用します。詳細は[ライセンス](LICENSE.md)をご覧ください。

@@ -1,4 +1,4 @@
-"""Verify saved Hayden–Preskill experiments. Optional open-chain checks need C++17."""
+"""Verify saved Hayden–Preskill experiments. The full --open-chain suite needs C++17."""
 from argparse import ArgumentParser
 import csv
 import hashlib
@@ -13,6 +13,11 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent
 PROJECTS = ("log/verification", "size_scan", "N6exact", "haar_scaling",
             "residual_trials", "residual_scan", "four_conditions")
+ONSET_CHECKS = (
+    "first_lower", "coarse", "history", "clip", "thirds",
+    "synthesis", "shift_barrier", "variable", "minor_numeric",
+    "precursors", "cubic", "quadratic", "product", "dilation", "cap",
+)
 
 
 def check_manifest():
@@ -44,6 +49,13 @@ def run(folder, *args):
         print(proc.stdout, proc.stderr, file=sys.stderr)
     proc.check_returncode()
     print("PASS ", folder.name + "/" + " ".join(args), flush=True)
+
+
+def check_onset_bounds():
+    """Run the finite checks in the follow-up notes using only the standard library."""
+    for name in ONSET_CHECKS:
+        run(ROOT / "open_chain/exponential", f"check_{name}.py")
+    print(f"PASS  {len(ONSET_CHECKS)} checks of onset bounds and phase correlations.", flush=True)
 
 
 def equivalent(x, y):
@@ -135,15 +147,23 @@ def main():
     ap = ArgumentParser(description=__doc__)
     ap.add_argument("--recompute", action="store_true", help="Also rebuild the statistics (requires SymPy)")
     ap.add_argument("--open-chain", action="store_true",
-                    help="Also rebuild the four-site example and verify lengths and onsets (C++17)")
+                    help="Also verify the four-site example, lengths, onsets and bounds (C++17)")
+    ap.add_argument("--bounds-only", action="store_true",
+                    help="Only verify the onset bounds and phase calculations (standard library)")
     ap.add_argument("--manifest-only", action="store_true", help="Only check the extracted ZIP with the standard library")
     args = ap.parse_args()
     if not __debug__:
         ap.error("Run without -O or PYTHONOPTIMIZE so assertions are active.")
+    if (args.bounds_only and args.manifest_only) or (
+            (args.bounds_only or args.manifest_only) and (args.open_chain or args.recompute)):
+        ap.error("Use --bounds-only or --manifest-only on its own.")
     if args.manifest_only and not (ROOT / "SHA256SUMS").is_file():
         ap.error("No SHA256SUMS file. Use --manifest-only in an extracted archive.")
     check_manifest()
     if args.manifest_only:
+        return
+    if args.bounds_only:
+        check_onset_bounds()
         return
     run(ROOT / "log/verification", "hp_recovery.py", "--en")
     run(ROOT / "size_scan", "check_counts.py")
@@ -162,6 +182,7 @@ def main():
         run(chain / "all_lengths", "crosscheck.py")
         run(chain / "exponential", "target.py")
         run(chain / "exponential", "onsets.py")
+        check_onset_bounds()
     print("PASS  All requested numerical checks completed.")
 
 
