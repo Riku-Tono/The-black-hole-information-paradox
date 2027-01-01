@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="ttl desc">
+<title id="ttl">最初に利得が正になる境界時刻</title>
+<desc id="desc">横軸は物理時刻の対数目盛。N=6 が最も早く、次に 8、5、7 の順。</desc>
+<style>text{font-family:"Yu Gothic","Meiryo",sans-serif;fill:#15384b;font-size:20px}.val{font-family:Consolas,monospace;font-size:22px;font-weight:bold}.small{fill:#496371;font-size:17px}</style>
+<rect width="1120" height="420" rx="18" fill="#f5f8f9"/>
+<text x="44" y="48" font-weight="bold" style="font-size:25px">遠端の適応利得が立ち上がる時刻</text>
+<text x="1070" y="48" text-anchor="end" class="small">物理時刻 t  ／  対数目盛</text>
+<line x1="145.0" y1="79" x2="145.0" y2="350" stroke="#abc3cb" stroke-dasharray="4 5"/>
+<text x="145.0" y="384" text-anchor="middle" class="small">10,000</text>
+<line x1="403.0" y1="79" x2="403.0" y2="350" stroke="#abc3cb" stroke-dasharray="4 5"/>
+<text x="403.0" y="384" text-anchor="middle" class="small">100,000</text>
+<line x1="661.0" y1="79" x2="661.0" y2="350" stroke="#abc3cb" stroke-dasharray="4 5"/>
+<text x="661.0" y="384" text-anchor="middle" class="small">1,000,000</text>
+<line x1="919.0" y1="79" x2="919.0" y2="350" stroke="#abc3cb" stroke-dasharray="4 5"/>
+<text x="919.0" y="384" text-anchor="middle" class="small">10,000,000</text>
+<text x="44" y="119" font-weight="bold">N = 5</text>
+<line x1="117" y1="112" x2="920" y2="112" stroke="#d8e4e9" stroke-width="2"/>
+<line x1="117" y1="112" x2="417.8525" y2="112" stroke="#007773" stroke-width="4"/>
+<circle cx="417.8525" cy="112" r="9" fill="#007773" stroke="white" stroke-width="2"/>
+<text x="435.8525" y="119" class="val" stroke="#f5f8f9" paint-order="stroke" stroke-width="7">114,174.189011</text>
+<text x="44" y="187" font-weight="bold">N = 6</text>
+<line x1="117" y1="180" x2="920" y2="180" stroke="#d8e4e9" stroke-width="2"/>
+<line x1="117" y1="180" x2="146.0621" y2="180" stroke="#007773" stroke-width="4"/>
+<circle cx="146.0621" cy="180" r="9" fill="#007773" stroke="white" stroke-width="2"/>
+<text x="164.0621" y="187" class="val" stroke="#f5f8f9" paint-order="stroke" stroke-width="7">10,095.242588</text>
+<text x="44" y="255" font-weight="bold">N = 7</text>
+<line x1="117" y1="248" x2="920" y2="248" stroke="#d8e4e9" stroke-width="2"/>
+<line x1="117" y1="248" x2="803.2707" y2="248" stroke="#ae491b" stroke-width="4"/>
+<circle cx="803.2707" cy="248" r="9" fill="#ae491b" stroke="white" stroke-width="2"/>
+<text x="821.2707" y="255" class="val" stroke="#f5f8f9" paint-order="stroke" stroke-width="7">3,559,893.383593</text>
+<text x="44" y="323" font-weight="bold">N = 8</text>
+<line x1="117" y1="316" x2="920" y2="316" stroke="#d8e4e9" stroke-width="2"/>
+<line x1="117" y1="316" x2="330.4212" y2="316" stroke="#007773" stroke-width="4"/>
+<circle cx="330.4212" cy="316" r="9" fill="#007773" stroke="white" stroke-width="2"/>
+<text x="348.4212" y="323" class="val" stroke="#f5f8f9" paint-order="stroke" stroke-width="7">52,322.304066</text>
+</svg>

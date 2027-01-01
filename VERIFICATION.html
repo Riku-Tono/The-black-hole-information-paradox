@@ -117,6 +117,7 @@ code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#choose-a-check" id="toc-choose-a-check">Choose a check</a></li>
+<li><a href="#uniform-open-chain" id="toc-uniform-open-chain">Uniform open chain</a></li>
 <li><a href="#expected-results" id="toc-expected-results">Expected results</a></li>
 <li><a href="#regenerate-circuits-or-documents" id="toc-regenerate-circuits-or-documents">Regenerate circuits or documents</a></li>
 </ul>
@@ -152,6 +153,10 @@ code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
 </table>
 <p>The last two modes finish with <code>PASS  All requested numerical checks completed.</code> A missing file, failed assertion or inconsistent table returns a nonzero exit code. The recomputation starts in an empty temporary directory with no cached bootstrap draws or reference CSVs. It checks headers, row counts and values against the originals. Floating-point comparison allows relative error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math> or absolute error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math>. Paths accept either slash convention. The scripts also contain stricter checks for individual identities.</p>
 <p>The suite reuses stored optimized scores. It does not repeat the entire native search, test every exploratory script, or certify the mathematical proofs. The direct simulation and native checks below are separate.</p>
+<h2 id="uniform-open-chain">Uniform open chain</h2>
+<p>Run <code>python -B verify.py --open-chain</code> for the standard checks plus the four-site example, the interval certificates for two to four sites, the rational examples and phase checks, and the six first onsets at lengths 5 through 10. Combine it with <code>--recompute</code> to also regenerate the 27 tables. The <a href="open_chain/README.md">open-chain guide</a> gives individual commands and expected results.</p>
+<p>This option builds C++17 code in temporary directories. Use MSVC x64 on Windows and set <code>VCVARS64</code> to the path of <code>vcvars64.bat</code> if necessary. On other systems use a 64-bit GCC or Clang with signed 128-bit integers and arithmetic right shift for negative integers. Set <code>CXX</code> to the compiler name if it differs from <code>c++</code>.</p>
+<p>The interval checks enclose each physical onset within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>20</mn></mrow></msup><annotation encoding="application/x-tex">10^{-20}</annotation></semantics></math>. They test the finite computations in the notes. The asymptotic arguments await peer review, and an exponential lower bound on the first waiting time remains open.</p>
 <h2 id="expected-results">Expected results</h2>
 <h3 id="explicit-circuits">1. Explicit circuits</h3>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> log/verification/hp_recovery.py <span class="at">--en</span></span>

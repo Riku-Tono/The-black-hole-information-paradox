@@ -1,4 +1,4 @@
-"""Verify the saved Hayden–Preskill experiments without a compiler or network."""
+"""Verify saved Hayden–Preskill experiments. Optional open-chain checks need C++17."""
 from argparse import ArgumentParser
 import csv
 import hashlib
@@ -134,6 +134,8 @@ def recompute(work):
 def main():
     ap = ArgumentParser(description=__doc__)
     ap.add_argument("--recompute", action="store_true", help="Also rebuild the statistics (requires SymPy)")
+    ap.add_argument("--open-chain", action="store_true",
+                    help="Also rebuild the four-site example and verify lengths and onsets (C++17)")
     ap.add_argument("--manifest-only", action="store_true", help="Only check the extracted ZIP with the standard library")
     args = ap.parse_args()
     if not __debug__:
@@ -151,6 +153,15 @@ def main():
     if args.recompute:
         with TemporaryDirectory(prefix="hp-verify-") as tmp:
             recompute(Path(tmp))
+    if args.open_chain:
+        chain = ROOT / "open_chain"
+        run(chain, "example.py")
+        run(chain, "run_verify.py", "--small")
+        run(chain, "run_verify.py")
+        run(chain / "all_lengths", "certificate.py")
+        run(chain / "all_lengths", "crosscheck.py")
+        run(chain / "exponential", "target.py")
+        run(chain / "exponential", "onsets.py")
     print("PASS  All requested numerical checks completed.")
 
 

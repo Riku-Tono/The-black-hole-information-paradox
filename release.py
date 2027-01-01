@@ -55,10 +55,11 @@ def check_links(path, data, files):
             raise ValueError(f"{path}: missing archive target {target}")
 
 
-def render_notes():
-    for project, script in (("haar_scaling", "report_en.py"), ("four_conditions", "build.py")):
-        subprocess.run([sys.executable, "-B", script], cwd=ROOT / project,
-                       check=True, creationflags=FLAGS)
+def render_notes(guides_only=False):
+    if not guides_only:
+        for project, script in (("haar_scaling", "report_en.py"), ("four_conditions", "build.py")):
+            subprocess.run([sys.executable, "-B", script], cwd=ROOT / project,
+                           check=True, creationflags=FLAGS)
     titles = {
         "VERIFICATION": "Verification and reproduction",
         "VERIFICATION_ja": "検証と再現の手順",
@@ -72,6 +73,8 @@ def render_notes():
         "tree_correlation/tree_overlap_en": "Optimal tree overlap and divergence of the scaled residual",
     }
     for stem, title in titles.items():
+        if guides_only and not stem.startswith("VERIFICATION"):
+            continue
         src = ROOT / (stem + ".md")
         css = src.parent / "theme.css"
         if not css.exists():
@@ -101,6 +104,12 @@ def payload(name, files):
     if not src.resolve().is_relative_to(ROOT) or src.is_symlink():
         raise ValueError(name)
     data = src.read_bytes()
+    # Keep the same bytes in a Windows checkout, a GitHub archive and the ZIP.
+    if src.suffix in (".py", ".cpp", ".md", ".html", ".css", ".txt", ".json", ".svg") or name in (".gitignore", ".gitattributes"):
+        # Some legacy HTML was saved with doubled CRs. Normalize in one pass.
+        data = re.sub(rb"\r+\n", b"\n", data)
+    elif src.suffix == ".cmd":
+        data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
     if name in ("README.md", "README_ja.md"):
         # The extracted package has a per-file manifest instead of a nested ZIP.
         data = re.sub(r"\[[^\]]+\]\((?:https://[^)\s]+/)?reproduction\.zip\) · \[SHA-256\]\(reproduction\.zip\.sha256\)",
@@ -140,6 +149,8 @@ def build():
 if __name__ == "__main__":
     ap = ArgumentParser(description=__doc__)
     ap.add_argument("--html", action="store_true", help="Regenerate English reports first using Pandoc")
-    if ap.parse_args().html:
-        render_notes()
+    ap.add_argument("--guides", action="store_true", help="Regenerate only the two verification guides before packaging")
+    args = ap.parse_args()
+    if args.html or args.guides:
+        render_notes(guides_only=not args.html)
     build()

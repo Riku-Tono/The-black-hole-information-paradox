@@ -1,8 +1,8 @@
 # Which output should a Hayden–Preskill decoder collect?
 
-[![DOI 10.5281/zenodo.25849225](https://zenodo.org/badge/DOI/10.5281/zenodo.25849225.svg)](https://doi.org/10.5281/zenodo.25849225)
+[![DOI 10.5281/zenodo.25849224](https://zenodo.org/badge/DOI/10.5281/zenodo.25849224.svg)](https://doi.org/10.5281/zenodo.25849224)
 
-**English** · [日本語](README_ja.md) · [Verification guide](VERIFICATION.md) · [Offline HTML](VERIFICATION.html) · [Reproduction ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.0.1/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
+**English** · [日本語](README_ja.md) · [Verification guide](VERIFICATION.md) · [Offline HTML](VERIFICATION.html) · [Reproduction ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.1.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
 
 A decoder receives the early radiation and **one** new output qubit. Can a measurement change which output it should choose? In a six-qubit circuit the answer is yes. The best choice changes from output 3 to output 1, even though both choices carry two bits of mutual information with the reference.
 
@@ -27,6 +27,8 @@ python -B verify.py --recompute
 The first check needs only NumPy. The second includes the first and rebuilds **27 CSV files** in a temporary directory, including the bootstrap intervals. It also checks symbolic moments with SymPy. Both finish with `PASS  All requested numerical checks completed.` Neither requires a compiler, a GPU, fonts or network access after dependencies are installed.
 
 To check only the files in an extracted ZIP, run `python -B verify.py --manifest-only`. See the [verification guide](VERIFICATION.md) for expected values, archive rebuilding and the separate steps to regenerate circuits.
+
+**To include the open-chain results**, use a C++17 compiler and run `python -B verify.py --open-chain`. This also checks the four-site comparison, finite computations for the length classification and six first onsets. [Setup and individual commands](open_chain/README.md)
 
 ## How often does the winner change?
 
@@ -57,6 +59,35 @@ $$
 
 [Residual data](four_conditions/residual.csv) · [Paired directional test](four_conditions/probe.csv) · [Restricted model instructions](four_conditions/README.md)
 
+## Which output should the decoder collect on an open Ising chain?
+
+We use the open-chain Hamiltonian at $\Omega=J=1$ from the [four-qubit comparison of a chain and a ring](https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/blob/v0.3.0/experiments/uniform-coupling-sweep-2026-11-10/REPORT.md) ([Zenodo](https://doi.org/10.5281/zenodo.25770010)). Input 0 forms a Bell pair with the reference. Each remaining input forms a Bell pair with an early radiation qubit. The receiver collects all the early radiation and one output.
+
+The table gives the Bell pair recovery probabilities for four qubits at $t=4$. We evaluate each output separately and keep all measurement outcomes.
+
+| Allowed operations | Output 0 | Output 1 | Output 2 | Output 3 (far end) |
+|---|---:|---:|---:|---:|
+| Fixed Clifford circuit | 51.77% | 46.77% | 54.22% | **56.50%** |
+| Adaptive stabilizer decoding | 51.77% | 57.13% | **72.68%** | 56.50% |
+
+**Measurements give no gain at the far end, yet the best output switches from 3 to 2.** With adaptive decoding, choosing output 2 over output 3 raises the recovery probability by about 16.18 percentage points.
+
+What if the receiver must collect the far end $N-1$? Optimizing both decoders separately at each time gives equal recovery probabilities for all times when $N=2,3,4$. **For every $N\ge 5$, there is a time when adaptive decoding beats every fixed Clifford circuit.** This classification applies to the uniform open chain. The proof uses computer assistance for small chains and has not undergone external peer review.
+
+[Four-qubit calculation](open_chain/example.py) · [English guide to the proofs and checks](open_chain/README.md) · [All lengths, in Japanese](open_chain/all_lengths/README_ja.md)
+
+### How long before measurements help at the far end?
+
+Write $\Delta_N=A_{N-1}-F_{N-1}$ for the adaptive gain at the far end. The first onset $\tau_N=\inf\{t>0:\Delta_N(t)>0\}$ is a boundary in **physical evolution time**. The gain is still zero at the boundary. The [interval calculations](open_chain/exponential/onsets_ja.md) enclose each onset for $N=5,\ldots,10$ within $10^{-20}$. The wait drops from about 3,559,893 for seven sites to 52,322 for eight.
+
+For sufficiently large $N$, with $M=2N+1$, the [research notes](open_chain/exponential/README_ja.md) derive
+
+$$
+\exp\!\left(\frac{(\ln M)^{3/2}}{10}\right)\le \tau_N < 128^{M/2}< e^{5N}.
+$$
+
+This rules out any fixed polynomial wait. **An exponential lower bound on the first wait remains open.** The [longest zero-gain intervals](open_chain/exponential/gaps_ja.md) have exponential scale and can start far from zero. The upper bound relies on a preprint and the sharper constant uses computer assistance. These results await external peer review.
+
 ## Research notes
 
 | Question | English | 日本語 |
@@ -73,8 +104,6 @@ These are research notes on a finite-dimensional quantum information model. The 
 
 ## Citation and reuse
 
-Tono, R. (2026). *Which output should a Hayden–Preskill decoder collect?* (v1.0.1) [Computer software]. Zenodo. [10.5281/zenodo.25849225](https://doi.org/10.5281/zenodo.25849225)
-
-Use [10.5281/zenodo.25849224](https://doi.org/10.5281/zenodo.25849224) to cite all versions together.
+Riku Tono, *Which output should a Hayden–Preskill decoder collect?* [v1.1.0](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.1.0). [All versions DOI](https://doi.org/10.5281/zenodo.25849224) · [Previous release v1.0.1 DOI](https://doi.org/10.5281/zenodo.25849225)
 
 Riku Tono licenses the original code under MIT and the original notes, figures, tables and data under CC BY 4.0. See [Licenses](LICENSE.md) for details.

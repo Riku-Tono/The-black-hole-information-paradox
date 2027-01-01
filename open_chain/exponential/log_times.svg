@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="420" viewBox="0 0 1060 420" role="img" aria-labelledby="t d">
+<title id="t">初回の境界時刻の自然対数と鎖長あたりの値</title>
+<desc id="d">鎖長5から10まで。いずれの量も6で下がり、7で上がり、8で下がる。</desc>
+<rect width="1060" height="420" rx="14" fill="#f5f8f9"/>
+<style>text{fill:#133549;font:17px "Yu Gothic","Meiryo",sans-serif}.title{font-size:21px;font-weight:700}.v{font: bold 17px Consolas,monospace}.tick{fill:#536d7b;font-size:15px}</style>
+<text x="46" y="45" class="title">初回時刻の自然対数　ln τ<tspan dy="5" font-size="14">N</tspan></text>
+<path d="M72,338.0h410" stroke="#c3d3d8"/>
+<text class="tick" x="58" y="343.0" text-anchor="end">8</text>
+<path d="M72,276.5h410" stroke="#c3d3d8"/>
+<text class="tick" x="58" y="281.5" text-anchor="end">10</text>
+<path d="M72,215.0h410" stroke="#c3d3d8"/>
+<text class="tick" x="58" y="220.0" text-anchor="end">12</text>
+<path d="M72,153.5h410" stroke="#c3d3d8"/>
+<text class="tick" x="58" y="158.5" text-anchor="end">14</text>
+<path d="M72,92.0h410" stroke="#c3d3d8"/>
+<text class="tick" x="58" y="97.0" text-anchor="end">16</text>
+<text x="92" y="366" text-anchor="middle">5</text>
+<path d="M92,338V225.901" stroke="#036b72" stroke-width="2" opacity=".35"/>
+<circle cx="92" cy="225.901" r="7.5" fill="#036b72"/>
+<text class="v" x="92" y="210.901" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">11.65</text>
+<text x="166" y="366" text-anchor="middle">6</text>
+<path d="M166,338V300.491" stroke="#036b72" stroke-width="2" opacity=".35"/>
+<circle cx="166" cy="300.491" r="7.5" fill="#036b72"/>
+<text class="v" x="166" y="285.491" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">9.22</text>
+<text x="240" y="366" text-anchor="middle">7</text>
+<path d="M240,338V120.129" stroke="#036b72" stroke-width="2" opacity=".35"/>
+<circle cx="240" cy="120.129" r="7.5" fill="#036b72"/>
+<text class="v" x="240" y="105.129" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">15.09</text>
+<text x="314" y="366" text-anchor="middle">8</text>
+<path d="M314,338V249.896" stroke="#036b72" stroke-width="2" opacity=".35"/>
+<circle cx="314" cy="249.896" r="7.5" fill="#036b72"/>
+<text class="v" x="314" y="234.896" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">10.87</text>
+<text x="388" y="366" text-anchor="middle">9</text>
+<path d="M388,338V227.608" stroke="#036b72" stroke-width="2" opacity=".35"/>
+<circle cx="388" cy="227.608" r="7.5" fill="#036b72"/>
+<text class="v" x="388" y="212.608" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">11.59</text>
+<text x="462" y="366" text-anchor="middle">10</text>
+<path d="M462,338V145.907" stroke="#036b72" stroke-width="2" opacity=".35"/>
+<circle cx="462" cy="145.907" r="7.5" fill="#036b72"/>
+<text class="v" x="462" y="130.907" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">14.25</text>
+<text x="277" y="400" text-anchor="middle">鎖長 N</text>
+<text x="570" y="45" class="title">鎖長あたりの値　(ln τ<tspan dy="5" font-size="14">N</tspan><tspan dy="-5">) / N</tspan></text>
+<path d="M596,338.0h410" stroke="#c3d3d8"/>
+<text class="tick" x="582" y="343.0" text-anchor="end">1</text>
+<path d="M596,276.5h410" stroke="#c3d3d8"/>
+<text class="tick" x="582" y="281.5" text-anchor="end">1.4</text>
+<path d="M596,215.0h410" stroke="#c3d3d8"/>
+<text class="tick" x="582" y="220.0" text-anchor="end">1.8</text>
+<path d="M596,153.5h410" stroke="#c3d3d8"/>
+<text class="tick" x="582" y="158.5" text-anchor="end">2.2</text>
+<path d="M596,92.0h410" stroke="#c3d3d8"/>
+<text class="tick" x="582" y="97.0" text-anchor="end">2.6</text>
+<text x="616" y="366" text-anchor="middle">5</text>
+<path d="M616,338V133.651" stroke="#a64817" stroke-width="2" opacity=".35"/>
+<circle cx="616" cy="133.651" r="7.5" fill="#a64817"/>
+<text class="v" x="616" y="118.65100000000001" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">2.33</text>
+<text x="690" y="366" text-anchor="middle">6</text>
+<path d="M690,338V255.492" stroke="#a64817" stroke-width="2" opacity=".35"/>
+<circle cx="690" cy="255.492" r="7.5" fill="#a64817"/>
+<text class="v" x="690" y="240.492" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">1.54</text>
+<text x="764" y="366" text-anchor="middle">7</text>
+<path d="M764,338V160.413" stroke="#a64817" stroke-width="2" opacity=".35"/>
+<circle cx="764" cy="160.413" r="7.5" fill="#a64817"/>
+<text class="v" x="764" y="145.413" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">2.16</text>
+<text x="838" y="366" text-anchor="middle">8</text>
+<path d="M838,338V282.935" stroke="#a64817" stroke-width="2" opacity=".35"/>
+<circle cx="838" cy="282.935" r="7.5" fill="#a64817"/>
+<text class="v" x="838" y="267.935" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">1.36</text>
+<text x="912" y="366" text-anchor="middle">9</text>
+<path d="M912,338V293.754" stroke="#a64817" stroke-width="2" opacity=".35"/>
+<circle cx="912" cy="293.754" r="7.5" fill="#a64817"/>
+<text class="v" x="912" y="278.754" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">1.29</text>
+<text x="986" y="366" text-anchor="middle">10</text>
+<path d="M986,338V272.704" stroke="#a64817" stroke-width="2" opacity=".35"/>
+<circle cx="986" cy="272.704" r="7.5" fill="#a64817"/>
+<text class="v" x="986" y="257.704" text-anchor="middle" stroke="#f5f8f9" paint-order="stroke" stroke-width="6">1.42</text>
+<text x="801" y="400" text-anchor="middle">鎖長 N</text>
+</svg>

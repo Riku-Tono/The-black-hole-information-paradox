@@ -1,8 +1,8 @@
 # Hayden–Preskill 型の情報回収で、どの出力を選ぶか
 
-[![DOI 10.5281/zenodo.25849225](https://zenodo.org/badge/DOI/10.5281/zenodo.25849225.svg)](https://doi.org/10.5281/zenodo.25849225)
+[![DOI 10.5281/zenodo.25849224](https://zenodo.org/badge/DOI/10.5281/zenodo.25849224.svg)](https://doi.org/10.5281/zenodo.25849224)
 
-[English](README.md) · **日本語** · [検証手順](VERIFICATION_ja.md) · [オフライン用 HTML](VERIFICATION_ja.html) · [再現一式の ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.0.1/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
+[English](README.md) · **日本語** · [検証手順](VERIFICATION_ja.md) · [オフライン用 HTML](VERIFICATION_ja.html) · [再現一式の ZIP](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/download/v1.1.0/reproduction.zip) · [SHA-256](reproduction.zip.sha256)
 
 早期放射に加えて、新しい出力を **1 量子ビットだけ** 受け取れるとする。復号の途中で測定できると、どの出力を選ぶべきかが変わるのだろうか。6 量子ビットの例では、参照系との相互情報量はどちらも 2 ビットなのに、最良の選択が出力 3 から出力 1 に入れ替わる。
 
@@ -27,6 +27,8 @@ python -B verify.py --recompute
 通常の検算に必要な外部パッケージは NumPy のみ。`--recompute` は通常の検算に加え、一時フォルダでブートストラップ区間を含む **27 個の CSV** を再生成して照合し、SymPy でモーメントの式も検算する。成功すると最後に `PASS  All requested numerical checks completed.` と表示される。依存パッケージの導入後はオフラインで動き、コンパイラ・GPU・フォントは不要。
 
 展開したファイルの整合性だけを確認するには `python -B verify.py --manifest-only` を使う。[検証手順](VERIFICATION_ja.md)に期待値、ZIP の再作成法、回路を乱数から再生成する方法をまとめた。
+
+**開放鎖の結果も検証する場合**は、C++17 のコンパイラを用意して `python -B verify.py --open-chain` を実行する。4 量子ビットでの受信先の比較、鎖長の分類に用いた有限計算、初回時刻 6 件を検証する。[手順と必要な環境](VERIFICATION_ja.md)
 
 ## 首位はどのくらい入れ替わるか
 
@@ -57,6 +59,35 @@ $$
 
 [残差データ](four_conditions/residual.csv) · [同一回路での方向微分の比較](four_conditions/probe.csv) · [反例の再現手順](four_conditions/README_ja.md)
 
+## 一様な Ising 開放鎖では、どの出力を選ぶか
+
+[4 量子ビットの直線と輪の比較](https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/blob/v0.3.0/experiments/uniform-coupling-sweep-2026-11-10/REPORT_ja.md)（[Zenodo](https://doi.org/10.5281/zenodo.25770010)）から、開放鎖の時間発展（$\Omega=J=1$）を取り入れた。入力 0 は参照系と、残りの入力はそれぞれ早期放射とベル対を作る。受信者は全ての早期放射に加え、出力を 1 本だけ受け取る。
+
+4 量子ビット、時刻 $t=4$ でのベル対回収確率は次のとおり。各出力を別々に評価し、測定結果は全て採用した。
+
+| 復号に使える操作 | 出力 0 | 出力 1 | 出力 2 | 出力 3（遠端） |
+|---|---:|---:|---:|---:|
+| 固定 Clifford 回路 | 51.77% | 46.77% | 54.22% | **56.50%** |
+| 適応スタビライザー復号 | 51.77% | 57.13% | **72.68%** | 56.50% |
+
+**遠端での測定の利得はゼロでも、最良の出力は 3 から 2 に替わる。** 適応復号で出力 3 を選ぶ場合に比べ、出力 2 を選ぶと回収確率が約 16.18 ポイント上がる。
+
+受信先を遠端 $N-1$ に固定した場合はどうか。時刻ごとに両方式を最適化すると、$N=2,3,4$ では全時刻で回収確率が一致する。**$N\ge 5$ では、どの鎖長でも適応復号が固定復号を上回る時刻がある。** この分類は一様開放鎖についてのもので、小さい鎖長の証明には計算機を用いた（外部査読前）。
+
+[4 量子ビットの計算](open_chain/example.py) · [遠端での等号の証明](open_chain/README_ja.md) · [全鎖長の分類](open_chain/all_lengths/README_ja.md)
+
+### 遠端で測定が役立つまで、どれだけ待つか
+
+遠端での適応利得を $\Delta_N=A_{N-1}-F_{N-1}$ とし、初めて正になる境界を $\tau_N=\inf\{t>0:\Delta_N(t)>0\}$ とする。ここで $t$ は**ハミルトニアンによる発展の物理時刻**で、境界そのものでは利得はまだゼロである。[区間検証](open_chain/exponential/onsets_ja.md)で $N=5,\ldots,10$ の各境界を幅 $10^{-20}$ に絞った。7 量子ビットでは約 356 万、8 量子ビットでは約 5.23 万と、鎖を長くしても待ち時間は短くなり得る。
+
+$M=2N+1$ とすると、[研究ノート](open_chain/exponential/README_ja.md)では十分大きい全ての $N$ に対して次の評価を導いた。
+
+$$
+\exp\!\left(\frac{(\ln M)^{3/2}}{10}\right)\le \tau_N < 128^{M/2}< e^{5N}.
+$$
+
+どの固定次数の多項式時間でも足りない。**初回の待ち時間に指数下界が成り立つかは未解決**である。[利得ゼロが続く区間の長さの上限](open_chain/exponential/gaps_ja.md)は指数オーダーだが、その区間は時刻 0 から離れたところにも現れる。上界にはプレプリントの定理を、定数の改善には計算機援用を用いた。いずれも外部査読前の結果である。
+
 ## 研究ノート
 
 | 問い | 日本語 | English |
@@ -73,8 +104,6 @@ $$
 
 ## 引用と再利用
 
-Tono, R. (2026). *Which output should a Hayden–Preskill decoder collect?* (v1.0.1) [Computer software]. Zenodo. [10.5281/zenodo.25849225](https://doi.org/10.5281/zenodo.25849225)
-
-すべての版をまとめて引用する場合は、共通 DOI [10.5281/zenodo.25849224](https://doi.org/10.5281/zenodo.25849224) をお使いください。
+今回の版は Riku Tono, *Which output should a Hayden–Preskill decoder collect?* [v1.1.0](https://github.com/Riku-Tono/The-black-hole-information-paradox/releases/tag/v1.1.0)。[全版共通 DOI](https://doi.org/10.5281/zenodo.25849224) · [旧版 v1.0.1 の DOI](https://doi.org/10.5281/zenodo.25849225)
 
 著者（Riku Tono）が作成したコードには MIT、研究ノート・図表・データには CC BY 4.0 を適用します。詳細は[ライセンス](LICENSE.md)をご覧ください。

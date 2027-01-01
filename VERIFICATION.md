@@ -16,6 +16,14 @@ The last two modes finish with `PASS  All requested numerical checks completed.`
 
 The suite reuses stored optimized scores. It does not repeat the entire native search, test every exploratory script, or certify the mathematical proofs. The direct simulation and native checks below are separate.
 
+## Uniform open chain
+
+Run `python -B verify.py --open-chain` for the standard checks plus the four-site example, the interval certificates for two to four sites, the rational examples and phase checks, and the six first onsets at lengths 5 through 10. Combine it with `--recompute` to also regenerate the 27 tables. The [open-chain guide](open_chain/README.md) gives individual commands and expected results.
+
+This option builds C++17 code in temporary directories. Use MSVC x64 on Windows and set `VCVARS64` to the path of `vcvars64.bat` if necessary. On other systems use a 64-bit GCC or Clang with signed 128-bit integers and arithmetic right shift for negative integers. Set `CXX` to the compiler name if it differs from `c++`.
+
+The interval checks enclose each physical onset within $10^{-20}$. They test the finite computations in the notes. The asymptotic arguments await peer review, and an exponential lower bound on the first waiting time remains open.
+
 ## Expected results
 
 ### 1. Explicit circuits

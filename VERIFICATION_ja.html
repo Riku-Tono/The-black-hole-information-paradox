@@ -117,6 +117,7 @@ code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#検証範囲を選ぶ" id="toc-検証範囲を選ぶ">検証範囲を選ぶ</a></li>
+<li><a href="#一様開放鎖の検証" id="toc-一様開放鎖の検証">一様開放鎖の検証</a></li>
 <li><a href="#照合する結果" id="toc-照合する結果">照合する結果</a></li>
 <li><a href="#回路や資料を作り直す" id="toc-回路や資料を作り直す">回路や資料を作り直す</a></li>
 </ul>
@@ -152,6 +153,43 @@ code,pre {background:#f0f5f7; padding:.2rem .3rem;}pre{overflow-x:auto;}
 </table>
 <p>下の 2 通りは成功すると最後に <code>PASS  All requested numerical checks completed.</code> と表示される。ファイルの欠落や数値の不一致、検算の失敗があれば終了コードが 0 以外になる。再集計は以前のキャッシュや比較元の CSV を置かない一時フォルダで実行する。列名、行数、各値を照合し、浮動小数点数には相対誤差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math> または絶対誤差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math> を許す。パス区切りは Windows と他の環境の違いを許容する。式ごとにさらに厳しい検査もある。</p>
 <p>集計には保存済みの最適得点を利用する。すべての全探索や探索的なプログラムの再実行、解析的な証明の正しさの保証までは含まない。乱数からの再生成は末尾を参照。</p>
+<h2 id="一様開放鎖の検証">一様開放鎖の検証</h2>
+<p>追加で <code>python -B verify.py --open-chain</code> を実行すると、通常の検算に続いて次を確認する。<code>--recompute</code> と併用できる。C++17 コンパイラが必要で、ビルドは一時フォルダ内で行う。Windows では MSVC x64 を使い、必要なら <code>VCVARS64</code> に <code>vcvars64.bat</code> のパスを指定する。他の環境では <code>CXX</code> に符号付き 128 ビット整数と負数の算術右シフトに対応した 64 ビットの GCC または Clang を指定する。既定値は <code>c++</code>。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>ルートから個別に実行するコマンド</th>
+<th>確認する結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python -B open_chain/example.py</code></td>
+<td>時刻 4 の全出力。開放鎖での受信先変更は約 16.18 ポイント、半分の強さで両端をつないだ場合の出力 3 での適応利得は約 16.60 ポイント。</td>
+</tr>
+<tr>
+<td><code>python -B open_chain/run_verify.py --small</code> と <code>python -B open_chain/run_verify.py</code></td>
+<td><a href="open_chain/general/small_ja.md">2、3 量子ビット</a>と <a href="open_chain/README_ja.md">4 量子ビット</a>の全角度の検証で未判定 0 件。</td>
+</tr>
+<tr>
+<td><code>python -B open_chain/all_lengths/certificate.py</code> と <code>python -B open_chain/all_lengths/crosscheck.py</code></td>
+<td><a href="open_chain/all_lengths/README_ja.md">全鎖長の証明</a>に関する有理時刻の例と目標位相、係数の独立検算。</td>
+</tr>
+<tr>
+<td><code>python -B open_chain/exponential/target.py</code></td>
+<td><a href="open_chain/exponential/sharper_ja.md">指数上界の定数の改善</a>に使う 4 つの剰余類。</td>
+</tr>
+<tr>
+<td><code>python -B open_chain/exponential/onsets.py</code></td>
+<td><a href="open_chain/exponential/onsets_ja.md">初回の境界</a>を鎖長 5〜10 で幅 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>20</mn></mrow></msup><annotation encoding="application/x-tex">10^{-20}</annotation></semantics></math> の区間に特定。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="open_chain/exponential/README_ja.md">初回の待ち時間の上下界</a>は物理時刻の評価である。初回の指数下界は未解決。これらの検算は一般の解析証明の査読に代わるものではない。</p>
 <h2 id="照合する結果">照合する結果</h2>
 <h3 id="具体的な回路での順位逆転">1. 具体的な回路での順位逆転</h3>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> log/verification/hp_recovery.py</span>

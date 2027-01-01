@@ -16,6 +16,20 @@
 
 集計には保存済みの最適得点を利用する。すべての全探索や探索的なプログラムの再実行、解析的な証明の正しさの保証までは含まない。乱数からの再生成は末尾を参照。
 
+## 一様開放鎖の検証
+
+追加で `python -B verify.py --open-chain` を実行すると、通常の検算に続いて次を確認する。`--recompute` と併用できる。C++17 コンパイラが必要で、ビルドは一時フォルダ内で行う。Windows では MSVC x64 を使い、必要なら `VCVARS64` に `vcvars64.bat` のパスを指定する。他の環境では `CXX` に符号付き 128 ビット整数と負数の算術右シフトに対応した 64 ビットの GCC または Clang を指定する。既定値は `c++`。
+
+| ルートから個別に実行するコマンド | 確認する結果 |
+|---|---|
+| `python -B open_chain/example.py` | 時刻 4 の全出力。開放鎖での受信先変更は約 16.18 ポイント、半分の強さで両端をつないだ場合の出力 3 での適応利得は約 16.60 ポイント。 |
+| `python -B open_chain/run_verify.py --small` と `python -B open_chain/run_verify.py` | [2、3 量子ビット](open_chain/general/small_ja.md)と [4 量子ビット](open_chain/README_ja.md)の全角度の検証で未判定 0 件。 |
+| `python -B open_chain/all_lengths/certificate.py` と `python -B open_chain/all_lengths/crosscheck.py` | [全鎖長の証明](open_chain/all_lengths/README_ja.md)に関する有理時刻の例と目標位相、係数の独立検算。 |
+| `python -B open_chain/exponential/target.py` | [指数上界の定数の改善](open_chain/exponential/sharper_ja.md)に使う 4 つの剰余類。 |
+| `python -B open_chain/exponential/onsets.py` | [初回の境界](open_chain/exponential/onsets_ja.md)を鎖長 5〜10 で幅 $10^{-20}$ の区間に特定。 |
+
+[初回の待ち時間の上下界](open_chain/exponential/README_ja.md)は物理時刻の評価である。初回の指数下界は未解決。これらの検算は一般の解析証明の査読に代わるものではない。
+
 ## 照合する結果
 
 ### 1. 具体的な回路での順位逆転
